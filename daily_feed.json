@@ -1,15 +1,45 @@
 {
-  "updated_at": "1405/09/20 - 07:00 (نمونه اولیه فید ایجنت)",
-  "headline": "گزارش رصد روزانه: هم‌افزایی جنگ روایت‌ها با الگوریتم‌های حباب فیلتر",
-  "summary": "این بخش به محض فعال‌سازی اسکریپت daily_agent.py روی لیارا یا گیت‌هاب اکشن، هر روز صبح به صورت کاملاً خودکار از فیدهای خبری و اندیشکده‌ها تغذیه و با هوش مصنوعی تحلیل می‌شود.",
+  "headline": "گزارش رصد جامع جهانی، اندیشکده‌ها و شبکه‌های اجتماعی",
+  "summary": "ایجنت تعداد 58 تیتر زنده را از 29 پایگاه فعال جمع‌آوری کرد. (وضعیت اتصال AI: Expecting value: line 1 column 1 (char 0))",
   "items": [
     {
-      "title": "الگوی رصد ۱ (سواد خبری)",
-      "analysis": "بررسی تیترهای دارای پنهان‌سازی منبع («یک منبع آگاه») و خنثی‌سازی آن با بازنویسی مخالف."
+      "title": "[رویترز / جهان (Google Index)] Israel's new leader offers Trump openings on Gaza, Iran diplomacy - Reuters",
+      "source_type": "رصد مستقیم فید جهانی",
+      "mechanism": "پایش جریان اطلاعات و مواضع رسمی/اندیشکده‌ای",
+      "analysis": "این مورد مستقیماً از فیدهای زنده خبرگزاری‌ها، اندیشکده‌ها یا شبکه‌های اجتماعی استخراج شده است."
     },
     {
-      "title": "الگوی رصد ۲ (دکترین ناتو ۲۰۲۵)",
-      "analysis": "پایش عملیات زیر آستانه جنگ مسلحانه در بُعد شناختی (MDO) و تقویت تاب‌آوری نهادی."
+      "title": "[رویترز / جهان (Google Index)] Iran war airspace curbs forced airlines to fly extra 73.3 million kilometers, IATA says - Reuters",
+      "source_type": "رصد مستقیم فید جهانی",
+      "mechanism": "پایش جریان اطلاعات و مواضع رسمی/اندیشکده‌ای",
+      "analysis": "این مورد مستقیماً از فیدهای زنده خبرگزاری‌ها، اندیشکده‌ها یا شبکه‌های اجتماعی استخراج شده است."
+    },
+    {
+      "title": "[آسوشیتدپرس / AP (Google Index)] Eisenkot wins vote to become Israel’s new prime minister, and other Mideast news - AP News",
+      "source_type": "رصد مستقیم فید جهانی",
+      "mechanism": "پایش جریان اطلاعات و مواضع رسمی/اندیشکده‌ای",
+      "analysis": "این مورد مستقیماً از فیدهای زنده خبرگزاری‌ها، اندیشکده‌ها یا شبکه‌های اجتماعی استخراج شده است."
+    },
+    {
+      "title": "[آسوشیتدپرس / AP (Google Index)] Gadi Eisenkot wins vote to become Israel’s prime minister, unseating Benjamin Netanyahu - AP News",
+      "source_type": "رصد مستقیم فید جهانی",
+      "mechanism": "پایش جریان اطلاعات و مواضع رسمی/اندیشکده‌ای",
+      "analysis": "این مورد مستقیماً از فیدهای زنده خبرگزاری‌ها، اندیشکده‌ها یا شبکه‌های اجتماعی استخراج شده است."
+    },
+    {
+      "title": "[فرانس۲۴ / AFP] 🔴 French PM survives no-confidence motions over social security budget plans",
+      "source_type": "رصد مستقیم فید جهانی",
+      "mechanism": "پایش جریان اطلاعات و مواضع رسمی/اندیشکده‌ای",
+      "analysis": "این مورد مستقیماً از فیدهای زنده خبرگزاری‌ها، اندیشکده‌ها یا شبکه‌های اجتماعی استخراج شده است."
+    },
+    {
+      "title": "[فرانس۲۴ / AFP] Huge medieval church unearthed in Sudan after centuries",
+      "source_type": "رصد مستقیم فید جهانی",
+      "mechanism": "پایش جریان اطلاعات و مواضع رسمی/اندیشکده‌ای",
+      "analysis": "این مورد مستقیماً از فیدهای زنده خبرگزاری‌ها، اندیشکده‌ها یا شبکه‌های اجتماعی استخراج شده است."
     }
-  ]
+  ],
+  "daily_lesson_tip": "طبق مدل خانه ناتو (HFM-ST-356) و پژوهش‌های RAND، رصد هم‌زمان اتاق‌های فکر (Think Tanks)، مواضع سیاستمداران و شبکه‌های اجتماعی (X و Truth Social) امکان کشف زودهنگام جنگ روایت‌ها را فراهم می‌کند.",
+  "updated_at": "2026-12-11 11:33 UTC",
+  "sources_scanned": "58 تیتر از 29 پایگاه"
 }
