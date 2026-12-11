@@ -1,0 +1,37 @@
+name: Daily Cognitive Warfare Agent
+
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Daily Cognitive Agent
+        env:
+          AI_API_KEY: ${{ secrets.GITHUB_TOKEN }}
+          AI_API_BASE: 'https://models.github.ai/inference'
+          AI_MODEL: 'openai/gpt-4o-mini'
+        run: python daily_agent.py
+
+      - name: Commit updated daily feed
+        run: |
+          git config user.name "CW-Agent"
+          git config user.email "agent@users.noreply.github.com"
+          git add daily_feed.json
+          git diff --staged --quiet || git commit -m "Auto-update daily cognitive feed"
+          git push
