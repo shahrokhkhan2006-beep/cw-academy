@@ -5,10 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>آکادمی جامع و ایجنت راهبردی جنگ شناختی (نسخه ۳.۰ بین‌المللی و بومی)</title>
+  <title>آکادمی جامع و ایجنت راهبردی جنگ شناختی (نسخه ۶.۰)</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <style>
+    /* بارگذاری فونت‌های وب معادل تیتر و بی نازنین برای نمایش یکسان روی تمام گوشی‌ها و لپ‌تاپ‌ها */
+    @import url('https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700;800&display=swap');
+    @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+    @font-face {
+      font-family: 'B Titr';
+      src: local('B Titr'), local('BTitrBold'), local('Titr');
+      font-weight: bold;
+    }
+    @font-face {
+      font-family: 'B Nazanin';
+      src: local('B Nazanin'), local('BNazanin'), local('Nazanin');
+      font-weight: normal;
+    }
+
     :root {
       --bg: #060b16;
       --surface: #111827;
@@ -26,48 +41,76 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'B Nazanin', 'BNazanin', 'Vazirmatn', 'Tahoma', sans-serif;
-      font-size: 16px;
-      background: var(--bg); color: var(--text);
-      line-height: 1.85; min-height: 100vh; display: flex; flex-direction: column;
+      font-size: 17px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 2.05;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, .brand h1, .stat-num, .flashcard #fcFront {
+      font-family: 'B Titr', 'BTitrBold', 'Lalezar', 'Vazirmatn', sans-serif !important;
+      font-weight: bold;
+      letter-spacing: 0.2px;
+      line-height: 1.65;
+    }
+    p, li, td, th, .callout, .ai-output, textarea, input, select, .nav-btn, .btn, .quiz-opt {
+      font-family: 'B Nazanin', 'BNazanin', 'Vazirmatn', 'Tahoma', sans-serif;
     }
     header {
-      background: rgba(17, 24, 39, 0.97); border-bottom: 1px solid var(--border);
-      padding: 12px 18px; position: sticky; top: 0; z-index: 50;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: rgba(17, 24, 39, 0.98);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 22px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
     .brand-badge {
-      width: 42px; height: 42px; border-radius: 10px;
+      width: 48px; height: 48px; border-radius: 12px;
       background: linear-gradient(135deg, var(--primary-dark), #1e3a8a);
       display: flex; align-items: center; justify-content: center;
-      font-weight: bold; font-size: 16px; color: #fff; border: 1px solid var(--primary);
+      font-weight: bold; font-size: 17px; color: #fff; border: 1px solid var(--primary);
+      flex-shrink: 0;
     }
-    .brand h1 { font-size: 15.5px; color: #fff; }
-    .brand p { font-size: 11px; color: var(--muted); }
-    nav { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
+    .brand h1 { font-size: 19px; color: #fff; margin-bottom: 2px; }
+    .brand p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    nav { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
     .nav-btn {
       background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 11px; font-family: inherit; font-size: 12px;
+      border-radius: 10px; padding: 9px 14px; font-size: 14.5px;
       cursor: pointer; white-space: nowrap; transition: 0.2s;
     }
     .nav-btn.active, .nav-btn:hover { background: var(--primary-dark); color: #fff; border-color: var(--primary); }
-    main { max-width: 1160px; width: 100%; margin: 18px auto; padding: 0 14px 60px; flex: 1; }
-    .section { display: none; animation: fadeIn 0.2s ease; }
+    main { max-width: 1180px; width: 100%; margin: 24px auto; padding: 0 18px 70px; flex: 1; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
     .section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    .grid { display: grid; gap: 14px; }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .card h2 { font-size: 16px; color: var(--primary); margin-bottom: 10px; }
-    .card h3 { font-size: 14.5px; color: #fff; margin-bottom: 8px; }
-    .stat-num { font-size: 26px; font-weight: bold; color: var(--gold); }
-    .progress-bar { width: 100%; height: 9px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 8px 0; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .grid { display: grid; gap: 18px; }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .card h2 { font-size: 19px; color: var(--primary); margin-bottom: 14px; }
+    .card h3 { font-size: 17px; color: #fff; margin-bottom: 10px; }
+    .stat-num { font-size: 30px; color: var(--gold); margin: 4px 0; }
+    .progress-bar { width: 100%; height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 10px 0; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); width: 0%; transition: width 0.4s; }
     .btn {
-      background: var(--primary-dark); color: #fff; border: none; border-radius: 8px;
-      padding: 8px 15px; font-family: inherit; font-size: 12.5px; cursor: pointer; transition: 0.2s;
-      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary-dark); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 18px; font-size: 15px; cursor: pointer; transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
     }
     .btn:hover { background: var(--primary); color: #0b1120; }
     .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
@@ -76,100 +119,94 @@
     .btn-purple { background: #7e22ce; color: #fff; }
     .btn-purple:hover { background: var(--purple); }
     .tag {
-      display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px;
-      background: var(--surface-2); color: var(--primary); border: 1px solid var(--border); margin-left: 5px;
+      display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 8px;
+      background: var(--surface-2); color: var(--primary); border: 1px solid var(--border); margin-left: 6px;
     }
-    .tag.gold { color: var(--gold); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
-    .tag.done { background: rgba(16,185,129,0.15); color: var(--success); border-color: var(--success); }
+    .tag.gold { color: var(--gold); border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
+    .tag.done { background: rgba(16,185,129,0.18); color: var(--success); border-color: var(--success); }
     .lesson-item {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 11px 14px; cursor: pointer; display: flex; justify-content: space-between;
-      align-items: center; margin-bottom: 8px; transition: 0.2s; gap: 8px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 18px; cursor: pointer; display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 12px; transition: 0.2s; gap: 12px;
     }
-    .lesson-item:hover { border-color: var(--primary); }
-    .lesson-content { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-top: 16px; }
-    .lesson-content p { margin-bottom: 10px; font-size: 14px; color: #e2e8f0; }
-    .lesson-content ul { margin: 8px 20px 12px 0; font-size: 13.5px; color: #cbd5e1; }
-    .lesson-content li { margin-bottom: 5px; }
+    .lesson-item:hover { border-color: var(--primary); transform: translateX(-3px); }
+    .lesson-content { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-top: 20px; }
+    .lesson-content p { margin-bottom: 16px; font-size: 17.5px; line-height: 2.15; color: #e2e8f0; text-align: justify; }
+    .lesson-content ul { margin: 12px 24px 18px 0; font-size: 17px; line-height: 2.1; color: #cbd5e1; }
+    .lesson-content li { margin-bottom: 10px; }
     textarea, input, select {
       width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: 13px; margin-bottom: 10px;
+      border-radius: 10px; padding: 12px 14px; font-size: 16px; margin-bottom: 12px; line-height: 1.8;
     }
     .callout {
       background: rgba(56,189,248,0.08); border-right: 4px solid var(--primary);
-      padding: 12px 14px; border-radius: 8px; margin: 12px 0; font-size: 13.5px;
+      padding: 16px 20px; border-radius: 12px; margin: 16px 0; font-size: 16.5px; line-height: 2.05;
     }
     .callout.gold { background: rgba(245,158,11,0.08); border-right-color: var(--gold); }
+    .feed-item-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .feed-item-card h4 {
+      font-family: 'B Titr', 'Lalezar', 'Vazirmatn', sans-serif !important;
+      font-size: 17.5px;
+      color: #fff;
+      margin: 8px 0 10px;
+      line-height: 1.7;
+    }
+    .feed-item-card p {
+      font-size: 16.5px;
+      line-height: 2.05;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      text-align: justify;
+    }
     .house-bar {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px 14px; margin-bottom: 8px; cursor: pointer; transition: 0.2s; text-align: center;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px 16px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; text-align: center; font-size: 16.5px;
     }
     .house-bar:hover, .house-bar.active { border-color: var(--gold); background: rgba(245,158,11,0.12); }
     .flashcard {
       background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid var(--primary);
-      border-radius: 14px; padding: 26px 18px; text-align: center; cursor: pointer;
-      min-height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      border-radius: 16px; padding: 30px 22px; text-align: center; cursor: pointer;
+      min-height: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center;
     }
-    .flashcard .en { font-family: 'Calibri', sans-serif; color: var(--gold); font-size: 15px; margin-top: 6px; direction: ltr; }
+    .flashcard .en { font-family: 'Calibri', sans-serif; color: var(--gold); font-size: 16px; margin-top: 8px; direction: ltr; }
     .quiz-opt {
       display: block; width: 100%; text-align: right; background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;
-      cursor: pointer; font-family: inherit; font-size: 13.5px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px; margin-bottom: 10px;
+      cursor: pointer; font-size: 16.5px; line-height: 1.85;
     }
     .quiz-opt:hover { border-color: var(--primary); }
     .quiz-opt.correct { background: rgba(16,185,129,0.22); border-color: var(--success); }
     .quiz-opt.wrong { background: rgba(239,68,68,0.22); border-color: var(--danger); }
-    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
-    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: right; }
-    th { background: var(--surface-2); color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15.5px; line-height: 1.9; }
+    th, td { border: 1px solid var(--border); padding: 12px 14px; text-align: right; }
+    th { background: var(--surface-2); color: var(--primary); font-family: 'B Titr', 'Lalezar', sans-serif; }
     .ai-output {
       white-space: pre-wrap; background: #0a101f; border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px; margin-top: 12px; font-size: 13.5px; min-height: 70px;
+      border-radius: 12px; padding: 18px; margin-top: 14px; font-size: 16.5px; line-height: 2.05; min-height: 80px;
     }
-    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-    
-    h1, h2, h3, .brand h1, .stat-num, .flashcard #fcFront {
-      font-family: 'B Titr', 'BTitrBold', 'Vazirmatn', 'Tahoma', sans-serif !important;
-      letter-spacing: 0;
-    }
-    p, li, td, th, .callout, .ai-output, textarea, input, select, .nav-btn, .btn, .quiz-opt {
-      font-family: 'B Nazanin', 'BNazanin', 'Vazirmatn', 'Tahoma', sans-serif;
-    }
-    .lesson-content p, .lesson-content li {
-      font-size: 16.5px !important;
-      line-height: 1.95 !important;
-    }
-
-    footer { text-align: center; padding: 14px; font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--border); }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    footer { text-align: center; padding: 18px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--border); }
   </style>
-
-  <style>
-    @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
-    @font-face {
-      font-family: 'B Titr';
-      src: local('B Titr'), local('BTitrBold'), local('Titr');
-      font-weight: bold;
-    }
-    @font-face {
-      font-family: 'B Nazanin';
-      src: local('B Nazanin'), local('BNazanin'), local('Nazanin');
-      font-weight: normal;
-    }
-  </style>
-
 </head>
 <body>
   <header>
     <div class="brand">
-      <div class="brand-badge">CW3</div>
+      <div class="brand-badge">CW6</div>
       <div>
-        <h1>آکادمی جامع و ایجنت راهبردی جنگ شناختی (نسخه ۳.۰)</h1>
-        <p>مرجع کامل دانشگاهی و عملیاتی: ترکیب ادبیات بین‌المللی (NATO، RAND، DARPA، LikeWar) و منابع بومی ایران</p>
+        <h1>آکادمی جامع و ایجنت راهبردی جنگ شناختی (نسخه ۶.۰)</h1>
+        <p>سامانه تخصصی رصد جهانی، ترجمه هوشمند و آموزش راهبردی (با قلم رسمی تیتر و بی نازنین)</p>
       </div>
     </div>
     <nav id="mainNav">
       <button class="nav-btn active" onclick="showTab('dashboard', this)">داشبورد و رصد روز</button>
-      <button class="nav-btn" onclick="showTab('curriculum', this)">۱۶ درسنامه جامع</button>
+      <button class="nav-btn" onclick="showTab('curriculum', this)">۱۴ درسنامه جامع</button>
       <button class="nav-btn" onclick="showTab('library', this)">کتابخانه و منابع مرجع</button>
       <button class="nav-btn" onclick="showTab('cases', this)">آرشیو مصادیق</button>
       <button class="nav-btn" onclick="showTab('models', this)">مدل‌های تعاملی</button>
@@ -181,34 +218,34 @@
   <main>
     <!-- DASHBOARD -->
     <section id="dashboard" class="section active">
-      <div class="grid grid-3" style="margin-bottom: 14px;">
+      <div class="grid grid-3">
         <div class="card">
           <h3>پیشرفت مسیر جامع</h3>
           <div class="stat-num" id="statProgress">0%</div>
           <div class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
-          <p style="font-size:12px;color:var(--muted)" id="statLessons">0 از 16 درسنامه تکمیل شده</p>
+          <p style="font-size:14.5px;color:var(--muted)" id="statLessons">0 از 14 درسنامه تکمیل شده</p>
         </div>
         <div class="card">
           <h3>بانک پرونده‌ها و مصادیق</h3>
-          <div class="stat-num" id="statCases">12</div>
-          <p style="font-size:12px;color:var(--muted)">مستند به اسناد ناتو، RAND، INSS و نبردهای ایران</p>
+          <div class="stat-num" id="statCases">8</div>
+          <p style="font-size:14.5px;color:var(--muted)">مستند به اسناد ناتو، RAND، INSS و نبردهای ایران</p>
         </div>
         <div class="card">
           <h3>بهترین نمره آزمون</h3>
           <div class="stat-num" id="statScore">-</div>
-          <p style="font-size:12px;color:var(--muted)">آزمون ۱۲ سؤالی با پاسخنامه تشریحی</p>
+          <p style="font-size:14.5px;color:var(--muted)">آزمون تخصصی با پاسخنامه تشریحی</p>
         </div>
       </div>
 
-      <div class="card" style="margin-bottom: 14px; border-color: var(--gold);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2 style="color:var(--gold); margin:0;">بسته رصد و آموزش روزانه (خروجی خودکار ایجنت)</h2>
+      <div class="card" style="border-color: var(--gold);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <h2 style="color:var(--gold); margin:0;">بسته رصد، ترجمه و تحلیل روزانه جنگ شناختی</h2>
           <button class="btn btn-gold" onclick="loadDailyFeed(true)">بروزرسانی فید ایجنت ↻</button>
         </div>
         <div id="dailyFeedBox">
           <div class="callout gold">
-            <strong>گزارش پیش‌فرض ایجنت (تلفیق رصد بین‌المللی و بومی):</strong><br/>
-            ایجنت روزانه با اسکن هم‌زمان فیدهای <strong>NATO، RAND، Defense One، Al Jazeera، تسنیم، مهر و ایرنا</strong>، روندهای جنگ روایت‌ها، عملیات روانی اقتصادی و الگوهای «جریان تحریف» را تحلیل می‌کند. برای دیدن آخرین خروجی زنده، دکمه «بروزرسانی فید ایجنت» را بزنید.
+            <strong>آماده دریافت تحلیل روزانه فارسی:</strong><br/>
+            ایجنت نسخه ۶.۰ تمام تیترهای انگلیسی خبرگزاری‌های مادر (رویترز، AP، بی‌بی‌سی)، اندیشکده‌ها (RAND، CSIS، شورای آتلانتیک، INSS)، ناتو، کاخ سفید و شبکه‌های اجتماعی (X و Truth Social) را <strong>به صورت خودکار به فارسی روان ترجمه کرده</strong> و در قالب کارت‌های مجزا با تحلیل راهبردی نمایش می‌دهد. برای مشاهده آخرین خروجی، دکمه <strong>«بروزرسانی فید ایجنت ↻»</strong> را بزنید.
           </div>
         </div>
       </div>
@@ -217,66 +254,70 @@
     <!-- CURRICULUM -->
     <section id="curriculum" class="section">
       <div class="card">
-        <h2>مسیر یادگیری صفر تا صد (۶ فاز — ۱۶ درسنامه بین‌المللی و ایرانی)</h2>
+        <h2>مسیر یادگیری صفر تا صد (۶ فاز — ۱۴ درسنامه بین‌المللی و ایرانی)</h2>
         <div class="filter-row" id="phaseFilters"></div>
         <div id="lessonList"></div>
       </div>
       <div id="lessonViewer" class="lesson-content" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px; border-bottom:1px solid var(--border); padding-bottom:14px;">
           <div>
             <span class="tag gold" id="lvSource"></span>
-            <h2 id="lvTitle" style="color:var(--primary); font-size:18px; margin-top:6px;"></h2>
+            <h2 id="lvTitle" style="color:var(--primary); font-size:21px; margin-top:8px;"></h2>
           </div>
           <button class="btn" id="lvToggleBtn" onclick="toggleLessonDone()">تکمیل این درس</button>
         </div>
         <div id="lvBody"></div>
-        <div style="margin-top:20px; border-top:1px solid var(--border); padding-top:14px;">
+        <div style="margin-top:24px; border-top:1px solid var(--border); padding-top:16px;">
           <h3>یادداشت شخصی استاد (برای ارائه دانشگاهی و سخنرانی)</h3>
           <textarea id="lvNote" rows="3" placeholder="یادداشت‌های تخصصی خود را اینجا ذخیره کنید..."></textarea>
           <button class="btn btn-outline" onclick="saveNote()">ذخیره یادداشت</button>
-          <span id="noteSavedMsg" style="font-size:12px; color:var(--success); margin-right:10px;"></span>
+          <span id="noteSavedMsg" style="font-size:14px; color:var(--success); margin-right:12px;"></span>
         </div>
       </div>
     </section>
 
     <!-- LIBRARY & BIBLIOGRAPHY -->
     <section id="library" class="section">
-      <div class="card" style="margin-bottom:14px;">
+      <div class="card">
         <h2>کتابخانه جامع مرجع: کتب، مقالات و اسناد کلیدی بین‌المللی</h2>
-        <table>
-          <thead><tr><th>عنوان اثر / سند</th><th>نویسنده / نهاد</th><th>محور اصلی و جایگاه علمی</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Cognitive Warfare (2021)</strong></td><td>Bernard Claverie & François du Cluzel (NATO Innovation Hub)</td><td>نخستین سند جامع مفهومی‌سازی جنگ شناختی به عنوان «حوزه ششم نبرد» در کنار زمین، دریا، هوا، فضا و سایبر.</td></tr>
-            <tr><td><strong>NATO STO Chief Scientist Report (2025) & HFM-ST-356</strong></td><td>Stian Søndergaard / سازمان علم و فناوری ناتو</td><td>تدوین مدل خانه جنگ شناختی، ۲۰ پروژه تحقیقاتی در ۲۶ کشور و تعریف «برتری شناختی» (Cognitive Superiority) در MDO.</td></tr>
-            <tr><td><strong>LikeWar: The Weaponization of Social Media</strong></td><td>P.W. Singer & Emerson T. Brooking</td><td>بررسی چگونگی تبدیل شبکه‌های اجتماعی به میدان جنگ، الگوریتم‌های خشم، ترول‌ها و فتح افکار عمومی.</td></tr>
-            <tr><td><strong>War in 140 Characters</strong></td><td>David Patrikarakos</td><td>مطالعه میدانی جنگ روایت‌ها و نقش «شهروندان شبکه‌ای» (Homo Digitalis) در تغییر معادلات جنگ‌های مدرن.</td></tr>
-            <tr><td><strong>The Virtual Weapon and International Order</strong></td><td>Lucas Kello (دانشگاه آکسفورد)</td><td>تحلیل عملیات‌های زیر آستانه جنگ مسلحانه (Sub-threshold / Unpeace) و ابهام راهبردی در فضای سایبری-شناختی.</td></tr>
-            <tr><td><strong>RAND Cognitive Security & Information Operations Series</strong></td><td>اندیشکده RAND (آمریکا)</td><td>پژوهش‌های کاربردی درباره «شلنگ آتش‌نشانی دروغ» (Firehose of Falsehood) و سنجش تاب‌آوری شناختی جوامع.</td></tr>
-            <tr><td><strong>DARPA Narrative Networks (N2) & Neurotechnology</strong></td><td>آژانس پروژه‌های تحقیقاتی پیشرفته دفاعی آمریکا</td><td>بررسی تأثیر روایت‌ها بر عصب‌شناسی مغز، اکسی‌توسین، تعلیق ناباوری و مدل‌سازی کمی اثرات روایی.</td></tr>
-            <tr><td><strong>The Cognitive Psychology of Mass Communication</strong></td><td>R.J. Harris / M.K. Johnson / Jamieson & Waldman</td><td>مبانی روان‌شناختی پایش واقعیت (Reality Monitoring)، سردرگمی منبع، قاب‌بندی رسانه‌ای و تأثیر تلویزیون و رسانه بر ادراک.</td></tr>
-          </tbody>
-        </table>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>عنوان اثر / سند</th><th>نویسنده / نهاد</th><th>محور اصلی و جایگاه علمی</th></tr></thead>
+            <tbody>
+              <tr><td><strong>جنگ شناختی (Cognitive Warfare, 2021)</strong></td><td>برنارد کلَوری و فرانسوا دو کلوزل (مرکز نوآوری ناتو)</td><td>نخستین سند جامع مفهومی‌سازی جنگ شناختی به عنوان «حوزه ششم نبرد» در کنار زمین، دریا، هوا، فضا و سایبر.</td></tr>
+              <tr><td><strong>گزارش دانشمند ارشد ناتو (NATO STO 2025)</strong></td><td>استین سوندرگارد / سازمان علم و فناوری ناتو</td><td>تدوین مدل خانه جنگ شناختی (HFM-ST-356)، ۲۰ پروژه تحقیقاتی در ۲۶ کشور و تعریف «برتری شناختی» در عملیات چندحوزه‌ای.</td></tr>
+              <tr><td><strong>جنگ لایک‌ها (LikeWar)</strong></td><td>پیتر سینگر و امرسون بروکینگ</td><td>بررسی چگونگی تبدیل شبکه‌های اجتماعی به میدان جنگ، الگوریتم‌های خشم، ترول‌ها و فتح افکار عمومی.</td></tr>
+              <tr><td><strong>جنگ در ۱۴۰ کاراکتر (War in 140 Characters)</strong></td><td>دیوید پاتریکاراکوس</td><td>مطالعه میدانی جنگ روایت‌ها و نقش «شهروندان شبکه‌ای» (Homo Digitalis) در تغییر معادلات جنگ‌های مدرن.</td></tr>
+              <tr><td><strong>سلاح مجازی و نظم بین‌الملل</strong></td><td>لوکاس کلو (دانشگاه آکسفورد)</td><td>تحلیل عملیات‌های زیر آستانه جنگ مسلحانه (Sub-threshold / Unpeace) و ابهام راهبردی در فضای سایبری-شناختی.</td></tr>
+              <tr><td><strong>نظریه شلنگ آتش‌نشانی دروغ (Firehose of Falsehood)</strong></td><td>اندیشکده RAND (آمریکا)</td><td>پژوهش‌های کاربردی درباره تولید انبوه و بی‌وقفه روایت‌های متناقض برای اشباع ادراک و سنجش تاب‌آوری شناختی جوامع.</td></tr>
+              <tr><td><strong>شبکه‌های روایت (DARPA N2)</strong></td><td>آژانس پروژه‌های تحقیقاتی پیشرفته دفاعی آمریکا</td><td>بررسی تأثیر روایت‌ها بر عصب‌شناسی مغز، اکسی‌توسین، تعلیق ناباوری و مدل‌سازی کمی اثرات روایی.</td></tr>
+              <tr><td><strong>روان‌شناسی شناختی ارتباطات جمعی</strong></td><td>آر.جی. هریس / ام.کی. جانسون</td><td>مبانی روان‌شناختی پایش واقعیت (Reality Monitoring)، سردرگمی منبع، قاب‌بندی رسانه‌ای و تأثیر رسانه بر ادراک.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card">
         <h2>کتابخانه جامع مرجع: آثار، اندیشمندان و اسناد تخصصی ایرانی</h2>
-        <table>
-          <thead><tr><th>عنوان اثر / محور پژوهشی</th><th>پژوهشگر / نهاد</th><th>کاربرد در تحلیل محیط راهبردی ایران</th></tr></thead>
-          <tbody>
-            <tr><td><strong>مبانی و دکترین «جنگ ترکیبی» و «جریان تحریف»</strong></td><td>بیانات و اندیشه‌های راهبردی رهبر انقلاب اسلامی</td><td>تبیین سازمان‌یافتگی «جریان تحریف» با دو مأموریت اصلی: ۱) امیدزدایی و القای یأس، ۲) آدرس غلط دادن درباره منشأ مشکلات و راه‌حل‌ها.</td></tr>
-            <tr><td><strong>علوم شناختی در جنگ شناختی</strong></td><td>محمد جوانی</td><td>پیوند زیرشاخه‌های علوم شناختی، ابزارهای عصب‌نگاری (EEG و fMRI) و سوگیری‌های ذهن با علوم دفاعی.</td></tr>
-            <tr><td><strong>رسانه‌های خبری در ناآرامی‌های اجتماعی</strong></td><td>پژوهش‌های حوزه سواد خبری و امنیت رسانه</td><td>تحلیل شیوه‌های عملیات روانی در خبر، آناتومی شایعه، گزارشگری گردشی و راهکارهای سواد خبری.</td></tr>
-            <tr><td><strong>تکنیک‌های رسانه و عملیات روانی</strong></td><td>احمد قدیری ابیانه</td><td>کالبدشکافی شگردهای تدوین، تقدم و تأخر تصویر، مخاطب‌خواهی (برنامه نوبت شما) و تقابل رسانه‌ای.</td></tr>
-            <tr><td><strong>جنگ شناختی دشمن و الگوی مصرف</strong></td><td>پژوهش‌های راهبردی دفاع شناختی</td><td>بررسی فیلترینگ حبابی، الگوریتم‌های هوش مصنوعی پلتفرم‌ها و بازسازی اعتماد به تولید و توان داخلی.</td></tr>
-            <tr><td><strong>پژوهش‌های پژوهشکده علوم شناختی و دانشگاه عالی دفاع ملی</strong></td><td>هیات علمی و پژوهشگران دفاع شناختی ایران</td><td>بومی‌سازی مدل‌های عملیات روانی، پدافند غیرعامل شناختی و تحلیل نبردهای ترکیبی ۱۴۰۱ تا ۱۴۰۵.</td></tr>
-          </tbody>
-        </table>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>عنوان اثر / محور پژوهشی</th><th>پژوهشگر / نهاد</th><th>کاربرد در تحلیل محیط راهبردی ایران</th></tr></thead>
+            <tbody>
+              <tr><td><strong>مبانی و دکترین «جنگ ترکیبی» و «جریان تحریف»</strong></td><td>بیانات و اندیشه‌های راهبردی رهبر انقلاب اسلامی</td><td>تبیین سازمان‌یافتگی «جریان تحریف» با دو مأموریت اصلی: ۱) امیدزدایی و القای یأس، ۲) آدرس غلط دادن درباره منشأ مشکلات و راه‌حل‌ها.</td></tr>
+              <tr><td><strong>علوم شناختی در جنگ شناختی</strong></td><td>محمد جوانی</td><td>پیوند زیرشاخه‌های علوم شناختی، ابزارهای عصب‌نگاری (EEG و fMRI) و سوگیری‌های ذهن با علوم دفاعی.</td></tr>
+              <tr><td><strong>رسانه‌های خبری در ناآرامی‌های اجتماعی</strong></td><td>پژوهش‌های حوزه سواد خبری و امنیت رسانه</td><td>تحلیل شیوه‌های عملیات روانی در خبر، آناتومی شایعه، گزارشگری گردشی و راهکارهای سواد خبری.</td></tr>
+              <tr><td><strong>تکنیک‌های رسانه و عملیات روانی</strong></td><td>احمد قدیری ابیانه</td><td>کالبدشکافی شگردهای تدوین، تقدم و تأخر تصویر، مخاطب‌خواهی (برنامه نوبت شما) و تقابل رسانه‌ای.</td></tr>
+              <tr><td><strong>جنگ شناختی دشمن و الگوی مصرف</strong></td><td>پژوهش‌های راهبردی دفاع شناختی</td><td>بررسی فیلترینگ حبابی، الگوریتم‌های هوش مصنوعی پلتفرم‌ها و بازسازی اعتماد به تولید و توان داخلی.</td></tr>
+              <tr><td><strong>پژوهش‌های پژوهشکده علوم شناختی و دانشگاه عالی دفاع ملی</strong></td><td>هیات علمی و پژوهشگران دفاع شناختی ایران</td><td>بومی‌سازی مدل‌های عملیات روانی، پدافند غیرعامل شناختی و تحلیل نبردهای ترکیبی ۱۴۰۱ تا ۱۴۰۵.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- CASES -->
     <section id="cases" class="section">
-      <div class="card" style="margin-bottom:14px;">
+      <div class="card">
         <h2>آرشیو مستند کمپین‌ها و مصادیق واقعی (داخلی و بین‌المللی)</h2>
         <div class="filter-row" id="caseFilters"></div>
         <div id="casesList" class="grid grid-2"></div>
@@ -287,22 +328,22 @@
           <input id="cTitle" placeholder="عنوان کمپین یا مصداق" />
           <input id="cTag" placeholder="دسته (مثلاً: ایران ۱۴۰۴–۱۴۰۵ / بین‌المللی / رسانه)" />
         </div>
-        <textarea id="cDesc" rows="2" placeholder="شرح مصداق، مکانیسم شناختی و پاسخ پدافندی..."></textarea>
+        <textarea id="cDesc" rows="3" placeholder="شرح مصداق، مکانیسم شناختی و پاسخ پدافندی..."></textarea>
         <button class="btn" onclick="addCase()">ثبت در آرشیو</button>
       </div>
     </section>
 
     <!-- MODELS -->
     <section id="models" class="section">
-      <div class="card" style="margin-bottom:14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <h2 style="margin:0;">مدل تعاملی «خانه جنگ شناختی ناتو» (NATO STO HFM-ST-356)</h2>
-          <div>
+          <div style="display:flex; gap:8px;">
             <button class="btn btn-outline" onclick="setTeamView('blue')">دیدگاه تیم آبی (پدافند)</button>
             <button class="btn btn-gold" onclick="setTeamView('red')">دیدگاه تیم قرمز (آفند)</button>
           </div>
         </div>
-        <p id="teamDesc" style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        <p id="teamDesc" style="font-size:15.5px; color:var(--muted); margin-bottom:16px;">
           روی هر یک از ۷ لایه مدل خانه کلیک کنید تا شرح دقیق علمی آن نمایش داده شود.
         </p>
         <div id="houseBars"></div>
@@ -328,9 +369,9 @@
 
     <!-- AGENT -->
     <section id="agent" class="section">
-      <div class="card" style="margin-bottom:14px;">
+      <div class="card">
         <h2>اتصال موتور هوشمند ایجنت</h2>
-        <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+        <p style="font-size:15.5px; color:var(--muted); margin-bottom:14px;">
           بخش رصد روزانه خودکار از طریق <strong>GitHub Actions</strong> هر روز صبح بدون دخالت شما اجرا می‌شود. برای فعال‌سازی تحلیل دستی توییت‌ها و مناظره در کادرهای پایین، آدرس <code>https://models.github.ai/inference</code> و توکن رایگان گیت‌هاب خود را وارد کنید.
         </p>
         <div class="grid grid-2">
@@ -341,21 +382,23 @@
           <input id="apiModel" placeholder="مدل (مثلاً: openai/gpt-4o-mini)" value="openai/gpt-4o-mini" />
           <button class="btn btn-outline" onclick="saveApiConfig()">ذخیره تنظیمات اتصال</button>
         </div>
-        <span id="apiMsg" style="font-size:12px; color:var(--success);"></span>
+        <span id="apiMsg" style="font-size:14.5px; color:var(--success);"></span>
       </div>
 
       <div class="grid grid-2">
         <div class="card">
           <h2>۱. ایجنت کالبدشکافی ۵لایه خبر و توییت</h2>
           <textarea id="labInput" rows="4" placeholder="متن هر توییت، خبر یا شایعه روز را وارد کنید..."></textarea>
-          <button class="btn btn-gold" onclick="runAgent('analyze')">کالبدشکافی شناختی</button>
-          <button class="btn btn-outline" onclick="saveAnalysisAsCase()">ذخیره در آرشیو</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="runAgent('analyze')">کالبدشکافی شناختی</button>
+            <button class="btn btn-outline" onclick="saveAnalysisAsCase()">ذخیره در آرشیو</button>
+          </div>
           <div id="labOutput" class="ai-output">آماده تحلیل...</div>
         </div>
         <div class="card">
           <h2>۲. ایجنت تولید بسته آموزشی و مناظره دانشگاهی</h2>
           <input id="debateTopic" placeholder="موضوع دلخواه برای ارائه یا مناظره..." />
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-purple" onclick="runAgent('daily')">تولید بسته آموزشی امروز</button>
             <button class="btn" onclick="runAgent('debate')">شبیه‌سازی سؤال چالشی دانشجو</button>
           </div>
@@ -368,27 +411,27 @@
     <section id="quiz" class="section">
       <div class="grid grid-2">
         <div class="card">
-          <h2>۲۰ فلش‌کارت دوزبانه تخصصی</h2>
+          <h2>فلش‌کارت‌های دوزبانه تخصصی</h2>
           <div class="flashcard" onclick="flipCard()">
-            <div id="fcFront" style="font-size:18px; font-weight:bold;"></div>
+            <div id="fcFront" style="font-size:21px;"></div>
             <div id="fcEn" class="en"></div>
-            <div id="fcBack" style="display:none; font-size:13.5px; margin-top:10px; color:#e2e8f0;"></div>
+            <div id="fcBack" style="display:none; font-size:16px; margin-top:14px; color:#e2e8f0; line-height:1.95;"></div>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; margin-top:16px;">
             <button class="btn btn-outline" onclick="prevCard()">قبلی</button>
-            <span id="fcCount" style="font-size:12.5px; color:var(--muted); align-self:center;"></span>
+            <span id="fcCount" style="font-size:14.5px; color:var(--muted); align-self:center;"></span>
             <button class="btn" onclick="nextCard()">بعدی</button>
           </div>
         </div>
         <div class="card">
-          <h2>آزمون ۱۲ سؤالی جامع</h2>
+          <h2>آزمون جامع جنگ شناختی</h2>
           <div id="quizBox"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>آکادمی راهبردی و ایجنت جنگ شناختی — نسخه ۳.۰ جامع (پوشش کامل منابع بین‌المللی و ایرانی)</footer>
+  <footer>آکادمی راهبردی و ایجنت جنگ شناختی — نسخه ۶.۰ جامع (قلم رسمی تیتر و بی نازنین | ترجمه و تحلیل خودکار فارسی)</footer>
 
   <script>
     const lessons = [
@@ -403,7 +446,7 @@
         title: '۲. ابزارهای عصب‌نگاری (EEG و fMRI)، مدل «بسته رویداد» و سوگیری‌ها',
         body: `<p>در پژوهش‌های نورومارکتینگ و عملیات شناختی از ابزارهایی مانند <strong>الکتروانسفالوگرافی (EEG)</strong> (ثبت امواج مغزی تا ۱۰ هزار بار در ثانیه برای سنجش واکنش آنی به محرک رسانه‌ای) و <strong>fMRI</strong> (مکان‌یابی دقیق نواحی برانگیخته مغز) استفاده می‌شود.</p>
         <ul>
-          <li><strong>مدل «بسته رویداد» (Event Package - ۲۰۲۶):</strong> مغز رویدادها را به صورت شبکه‌ای از پیوندهای علی، زمانی و مکانی ذخیره می‌کند و نسبت به آن تعلق هویتی می‌سازد.</li>
+          <li><strong>مدل «بسته رویداد» (Event Package):</strong> مغز رویدادها را به صورت شبکه‌ای از پیوندهای علی، زمانی و مکانی ذخیره می‌کند و نسبت به آن تعلق هویتی می‌سازد.</li>
           <li><strong>سوگیری‌های کلیدی:</strong> سوگیری تأییدی (Confirmation Bias)، منفی‌نگری (Negativity Bias)، فروپاشی‌انگاری (Declinism) و پایش واقعیت (Reality Monitoring).</li>
         </ul>`
       },
@@ -436,7 +479,7 @@
         <div class="callout"><strong>سه‌گانه بی‌ثبات‌سازی:</strong> ۱) افت شدید تولید (ویترین خالی، انبار پر) ۲) زوال همکاری و سیاست‌پذیری ۳) انسداد اهداف مشترک.</div>`
       },
       {
-        id: 'l7', phase: 'فاز ۳: کمپین‌های بی‌ثبات‌ساز', source: 'درس‌گفتار دوم (۲۰۲۶) + جنگ شناختی دشمن',
+        id: 'l7', phase: 'فاز ۳: کمپین‌های بی‌ثبات‌ساز', source: 'درس‌گفتار دوم + جنگ شناختی دشمن',
         title: '۷. قطبی‌شدگی عاطفی، ادبیات افراطی، اتاق پژواک و فیلترینگ حبابی',
         body: `<p>در <strong>قطبی‌شدگی عاطفی (Affective Polarization)</strong>، رقیب سیاسی به «خائن» و «دشمن» تبدیل می‌شود و مرزهای خونین (هانتینگتون) شکل می‌گیرد. پژوهش‌های جدید نشان می‌دهد جایگزینی ادبیات روادارانه با ادبیات افراطی منجر به <strong>قطبی‌شدگی پایدار و غیرقابل زوال</strong> می‌شود که با اتاق‌های پژواک و فیلترینگ حبابی الگوریتم‌ها تثبیت می‌گردد.</p>`
       },
@@ -460,7 +503,7 @@
         </ul>`
       },
       {
-        id: 'l11', phase: 'فاز ۵: میدان راهبردی ایران', source: 'درس‌گفتار دوم (۱۴۰۴–۱۴۰۵) + سند ورمسر',
+        id: 'l11', phase: 'فاز ۵: میدان راهبردی ایران', source: 'درس‌گفتار دوم + سند ورمسر',
         title: '۱۱. مشروعیت‌زدایی نهادی، ترور زرد و سند دیوید ورمسر',
         body: `<p>دیوید ورمسر (مشاور جان بولتون) پس از شهادت حاج قاسم سلیمانی صراحتاً اعتراف کرد هدف شناختی ترور، محروم‌سازی ایران از یک عنصر وحدت‌بخش و قول معتبر در روز مبادا بود. در کنار حذف فیزیکی، «ترور زرد» (تخریب آبرو) و سانسور شخصیت‌های معتبر ملی برای بی‌تکیه‌گاه کردن جامعه به کار می‌رود.</p>`
       },
@@ -526,9 +569,9 @@
       { q: 'گزارش ژوئن ۲۰۲۵ اندیشکده INSS بر پمپاژ کدام مثلث علیه ایران تأکید داشت؟', opts: ['خشم، شادی، غرور', 'ترس، ناامیدی و بی‌اعتمادی', 'سکوت، انزوا، فقر', 'تحریم، سایبر، موشک'], ans: 1, exp: 'پمپاژ ترس، ناامیدی و بی‌اعتمادی توسط پروفایل‌های جعلی هم‌زمان با جنگ ۱۲ روزه.' }
     ];
 
-    let doneLessons = JSON.parse(localStorage.getItem('cw3_done') || '[]');
-    let notes = JSON.parse(localStorage.getItem('cw3_notes') || '{}');
-    let cases = JSON.parse(localStorage.getItem('cw3_cases') || 'null') || defaultCases;
+    let doneLessons = JSON.parse(localStorage.getItem('cw6_done') || '[]');
+    let notes = JSON.parse(localStorage.getItem('cw6_notes') || '{}');
+    let cases = JSON.parse(localStorage.getItem('cw6_cases') || 'null') || defaultCases;
     let currentLessonId = null, currentPhase = 'همه', currentCaseTag = 'همه';
     let fcIdx = 0, fcFlipped = false, qIdx = 0, qScore = 0, lastAnalysisText = '';
 
@@ -545,7 +588,7 @@
       document.getElementById('progressBar').style.width = pct + '%';
       document.getElementById('statLessons').textContent = `${doneLessons.length} از ${lessons.length} درسنامه تکمیل شده`;
       document.getElementById('statCases').textContent = cases.length;
-      const best = localStorage.getItem('cw3_best_score');
+      const best = localStorage.getItem('cw6_best_score');
       if (best) document.getElementById('statScore').textContent = best;
     }
 
@@ -561,7 +604,7 @@
       document.getElementById('lessonList').innerHTML = list.map(l => {
         const isDone = doneLessons.includes(l.id);
         return `<div class="lesson-item" onclick="openLesson('${l.id}')">
-          <div><span class="tag">${l.phase}</span> <strong>${l.title}</strong></div>
+          <div><span class="tag">${l.phase}</span> <strong style="font-size:17px;">${l.title}</strong></div>
           <span class="tag ${isDone ? 'done' : ''}">${isDone ? 'تکمیل شده ✔' : 'مطالعه'}</span>
         </div>`;
       }).join('');
@@ -585,14 +628,14 @@
       if (!currentLessonId) return;
       if (doneLessons.includes(currentLessonId)) doneLessons = doneLessons.filter(x => x !== currentLessonId);
       else doneLessons.push(currentLessonId);
-      localStorage.setItem('cw3_done', JSON.stringify(doneLessons));
+      localStorage.setItem('cw6_done', JSON.stringify(doneLessons));
       renderLessons(); openLesson(currentLessonId); updateStats();
     }
 
     function saveNote() {
       if (!currentLessonId) return;
       notes[currentLessonId] = document.getElementById('lvNote').value;
-      localStorage.setItem('cw3_notes', JSON.stringify(notes));
+      localStorage.setItem('cw6_notes', JSON.stringify(notes));
       document.getElementById('noteSavedMsg').textContent = 'یادداشت ذخیره شد ✔';
     }
 
@@ -606,10 +649,10 @@
     function renderCases() {
       const list = currentCaseTag === 'همه' ? cases : cases.filter(c => c.tag === currentCaseTag);
       document.getElementById('casesList').innerHTML = list.map(c => `
-        <div class="card" style="background:var(--surface-2);">
-          <span class="tag gold" style="margin-bottom:8px;">${c.tag}</span>
+        <div class="card" style="background:var(--surface-2); margin-bottom:0;">
+          <span class="tag gold" style="margin-bottom:10px;">${c.tag}</span>
           <h3>${c.title}</h3>
-          <p style="font-size:13px; color:#cbd5e1;">${c.desc}</p>
+          <p style="font-size:16px; color:#cbd5e1; line-height:1.95; text-align:justify;">${c.desc}</p>
         </div>
       `).join('');
     }
@@ -620,7 +663,7 @@
       const desc = customDesc || document.getElementById('cDesc').value.trim();
       if (!title || !desc) return alert('لطفاً عنوان و شرح را وارد کنید.');
       cases.unshift({ title, tag, desc });
-      localStorage.setItem('cw3_cases', JSON.stringify(cases));
+      localStorage.setItem('cw6_cases', JSON.stringify(cases));
       if (!customTitle) {
         document.getElementById('cTitle').value = '';
         document.getElementById('cTag').value = '';
@@ -668,16 +711,16 @@
       const box = document.getElementById('quizBox');
       if (qIdx >= quizData.length) {
         const res = `${qScore} از ${quizData.length}`;
-        localStorage.setItem('cw3_best_score', res);
+        localStorage.setItem('cw6_best_score', res);
         updateStats();
         box.innerHTML = `<div class="callout gold">آزمون به پایان رسید! نمره شما: <strong>${res}</strong></div>
           <button class="btn" onclick="qIdx=0;qScore=0;renderQuiz()">آزمون مجدد</button>`;
         return;
       }
       const q = quizData[qIdx];
-      box.innerHTML = `<p style="margin-bottom:10px; font-weight:bold;">سؤال ${qIdx + 1} از ${quizData.length}: ${q.q}</p>` +
+      box.innerHTML = `<p style="margin-bottom:14px; font-weight:bold; font-size:17px;">سؤال ${qIdx + 1} از ${quizData.length}: ${q.q}</p>` +
         q.opts.map((o, i) => `<button class="quiz-opt" onclick="answerQuiz(${i}, this)">${o}</button>`).join('') +
-        `<div id="qExp" style="font-size:12.5px; color:var(--primary); margin-top:8px;"></div>`;
+        `<div id="qExp" style="font-size:15.5px; color:var(--primary); margin-top:10px; line-height:1.9;"></div>`;
     }
 
     function answerQuiz(i, btn) {
@@ -686,20 +729,20 @@
       if (i === q.ans) { qScore++; btn.classList.add('correct'); }
       else { btn.classList.add('wrong'); }
       document.getElementById('qExp').textContent = 'توضیح علمی: ' + q.exp;
-      setTimeout(() => { qIdx++; renderQuiz(); }, 1600);
+      setTimeout(() => { qIdx++; renderQuiz(); }, 1800);
     }
 
     function saveApiConfig() {
-      localStorage.setItem('cw3_api_base', document.getElementById('apiBase').value.trim());
-      localStorage.setItem('cw3_api_key', document.getElementById('apiKey').value.trim());
-      localStorage.setItem('cw3_api_model', document.getElementById('apiModel').value.trim() || 'openai/gpt-4o-mini');
+      localStorage.setItem('cw6_api_base', document.getElementById('apiBase').value.trim());
+      localStorage.setItem('cw6_api_key', document.getElementById('apiKey').value.trim());
+      localStorage.setItem('cw6_api_model', document.getElementById('apiModel').value.trim() || 'openai/gpt-4o-mini');
       document.getElementById('apiMsg').textContent = 'تنظیمات اتصال ذخیره شد ✔';
     }
 
     async function runAgent(mode) {
-      const base = localStorage.getItem('cw3_api_base');
-      const key = localStorage.getItem('cw3_api_key');
-      const model = localStorage.getItem('cw3_api_model') || 'openai/gpt-4o-mini';
+      const base = localStorage.getItem('cw6_api_base');
+      const key = localStorage.getItem('cw6_api_key');
+      const model = localStorage.getItem('cw6_api_model') || 'openai/gpt-4o-mini';
       const isAnalyze = mode === 'analyze';
       const out = document.getElementById(isAnalyze ? 'labOutput' : 'agentOutput');
       const input = isAnalyze ? document.getElementById('labInput').value.trim() : document.getElementById('debateTopic').value.trim();
@@ -711,7 +754,7 @@
       }
 
       const sysPrompts = {
-        analyze: 'تو استاد ارشد جنگ شناختی هستی. متن ورودی را در ۵ لایه دقیق (۱.هدف تاکتیکی ۲.مکانیسم و سوگیری شناختی ۳.شگرد رسانه‌ای و جریان تحریف ۴.پیوند با ادبیات بین‌المللی ناتو/RAND ۵.پاسخ پدافندی) به فارسی تحلیل کن.',
+        analyze: 'تو استاد ارشد جنگ شناختی هستی. متن ورودی را در ۵ لایه دقیق (۱.هدف تاکتیکی ۲.مکانیسم و سوگیری شناختی ۳.شگرد رسانه‌ای و جریان تحریف ۴.پیوند با ادبیات بین‌المللی ناتو/RAND ۵.پاسخ پدافندی) به فارسی روان و دانشگاهی تحلیل کن.',
         daily: 'تو ایجنت روزانه آکادمی جنگ شناختی هستی. یک بسته آموزشی روزانه شامل الگوی داغ شناختی، تحلیل عصب‌شناختی و یک مصداق عینی تولید کن.',
         debate: 'تو دانشجوی دکتری منتقد هستی. یک سؤال چالشی درباره موضوع کاربر بپرس و راهنمای پاسخ مستند استاد را ارائه بده.'
       };
@@ -751,20 +794,37 @@
         if (!res.ok) throw new Error('not hosted');
         const feed = await res.json();
         const box = document.getElementById('dailyFeedBox');
-        box.innerHTML = `<div class="callout gold">
-          <div style="font-size:11.5px; color:var(--gold); margin-bottom:6px;">آخرین بروزرسانی خودکار ایجنت: ${feed.updated_at} ${feed.sources_scanned ? '| تعداد تیترهای رصدشده: ' + feed.sources_scanned : ''}</div>
-          <strong>${feed.headline}</strong><br/><p style="margin-top:6px;">${feed.summary}</p>
-          ${feed.items ? '<ul style="margin:8px 18px 0 0;">' + feed.items.map(i => `<li>${i.source_type ? '<span class="tag">' + i.source_type + '</span> ' : ''}<strong>${i.title}:</strong> ${i.analysis} ${i.mechanism ? '<em>(مکانیسم: ' + i.mechanism + ')</em>' : ''}</li>`).join('') + '</ul>' : ''}
-          ${feed.daily_lesson_tip ? '<div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(245,158,11,0.3); font-size:12.5px;"><strong>نکته دانشگاهی روز:</strong> ' + feed.daily_lesson_tip + '</div>' : ''}
-        </div>`;
+        const itemsHtml = (feed.items || []).map(i => `
+          <div class="feed-item-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span class="tag gold">${i.source_type || 'رصد جهانی'}</span>
+              ${i.mechanism ? `<span class="tag">${i.mechanism}</span>` : ''}
+            </div>
+            <h4>${i.title}</h4>
+            <p>${i.analysis}</p>
+            ${i.original_en ? `<div style="font-size:12.5px; color:var(--muted); direction:ltr; text-align:left; margin-top:8px; border-top:1px dashed var(--border); padding-top:6px;">Source: ${i.original_en}</div>` : ''}
+          </div>
+        `).join('');
+
+        box.innerHTML = `
+          <div class="callout gold" style="margin-bottom:18px;">
+            <div style="font-size:13.5px; color:var(--gold); margin-bottom:8px;">
+              آخرین بروزرسانی خودکار ایجنت: <strong>${feed.updated_at}</strong> ${feed.sources_scanned ? '| پوشش رصد: <strong>' + feed.sources_scanned + '</strong>' : ''}
+            </div>
+            <h3 style="color:#fff; font-size:19px; margin-bottom:10px;">${feed.headline}</h3>
+            <p style="text-align:justify; line-height:2.1;">${feed.summary}</p>
+          </div>
+          ${itemsHtml}
+          ${feed.daily_lesson_tip ? `<div class="callout" style="margin-top:16px;"><strong>نکته راهبردی و دانشگاهی روز:</strong><br/>${feed.daily_lesson_tip}</div>` : ''}
+        `;
       } catch (e) {
         if (manual) alert('فایل daily_feed.json پس از اولین اجرای ایجنت در تب Actions گیت‌هاب نمایش داده می‌شود.');
       }
     }
 
-    document.getElementById('apiBase').value = localStorage.getItem('cw3_api_base') || 'https://models.github.ai/inference';
-    document.getElementById('apiKey').value = localStorage.getItem('cw3_api_key') || '';
-    document.getElementById('apiModel').value = localStorage.getItem('cw3_api_model') || 'openai/gpt-4o-mini';
+    document.getElementById('apiBase').value = localStorage.getItem('cw6_api_base') || 'https://models.github.ai/inference';
+    document.getElementById('apiKey').value = localStorage.getItem('cw6_api_key') || '';
+    document.getElementById('apiModel').value = localStorage.getItem('cw6_api_model') || 'openai/gpt-4o-mini';
     renderPhaseFilters(); renderLessons(); renderCaseFilters(); renderCases();
     renderHouse(); renderCard(); renderQuiz(); updateStats(); loadDailyFeed(false);
     if ('serviceWorker' in navigator) {
