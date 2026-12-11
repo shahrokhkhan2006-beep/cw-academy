@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>آکادمی راهبردی و ایجنت جنگ شناختی (نسخه ۲.۰ جامع)</title>
+  <title>آکادمی جامع و ایجنت راهبردی جنگ شناختی (نسخه ۳.۰ بین‌المللی و بومی)</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <style>
     :root {
-      --bg: #070d19;
+      --bg: #060b16;
       --surface: #111827;
       --surface-2: #1e293b;
       --border: #334155;
@@ -25,18 +25,19 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Vazirmatn', 'Tahoma', system-ui, sans-serif;
+      font-family: 'B Nazanin', 'BNazanin', 'Vazirmatn', 'Tahoma', sans-serif;
+      font-size: 16px;
       background: var(--bg); color: var(--text);
-      line-height: 1.8; min-height: 100vh; display: flex; flex-direction: column;
+      line-height: 1.85; min-height: 100vh; display: flex; flex-direction: column;
     }
     header {
-      background: rgba(17, 24, 39, 0.96); border-bottom: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.97); border-bottom: 1px solid var(--border);
       padding: 12px 18px; position: sticky; top: 0; z-index: 50;
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
-      width: 40px; height: 40px; border-radius: 10px;
+      width: 42px; height: 42px; border-radius: 10px;
       background: linear-gradient(135deg, var(--primary-dark), #1e3a8a);
       display: flex; align-items: center; justify-content: center;
       font-weight: bold; font-size: 16px; color: #fff; border: 1px solid var(--primary);
@@ -46,11 +47,11 @@
     nav { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
     .nav-btn {
       background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 12px; font-family: inherit; font-size: 12.5px;
+      border-radius: 8px; padding: 7px 11px; font-family: inherit; font-size: 12px;
       cursor: pointer; white-space: nowrap; transition: 0.2s;
     }
     .nav-btn.active, .nav-btn:hover { background: var(--primary-dark); color: #fff; border-color: var(--primary); }
-    main { max-width: 1140px; width: 100%; margin: 18px auto; padding: 0 14px 60px; flex: 1; }
+    main { max-width: 1160px; width: 100%; margin: 18px auto; padding: 0 14px 60px; flex: 1; }
     .section { display: none; animation: fadeIn 0.2s ease; }
     .section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -126,25 +127,54 @@
       border-radius: 10px; padding: 14px; margin-top: 12px; font-size: 13.5px; min-height: 70px;
     }
     .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    
+    h1, h2, h3, .brand h1, .stat-num, .flashcard #fcFront {
+      font-family: 'B Titr', 'BTitrBold', 'Vazirmatn', 'Tahoma', sans-serif !important;
+      letter-spacing: 0;
+    }
+    p, li, td, th, .callout, .ai-output, textarea, input, select, .nav-btn, .btn, .quiz-opt {
+      font-family: 'B Nazanin', 'BNazanin', 'Vazirmatn', 'Tahoma', sans-serif;
+    }
+    .lesson-content p, .lesson-content li {
+      font-size: 16.5px !important;
+      line-height: 1.95 !important;
+    }
+
     footer { text-align: center; padding: 14px; font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--border); }
   </style>
+
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+    @font-face {
+      font-family: 'B Titr';
+      src: local('B Titr'), local('BTitrBold'), local('Titr');
+      font-weight: bold;
+    }
+    @font-face {
+      font-family: 'B Nazanin';
+      src: local('B Nazanin'), local('BNazanin'), local('Nazanin');
+      font-weight: normal;
+    }
+  </style>
+
 </head>
 <body>
   <header>
     <div class="brand">
-      <div class="brand-badge">CW2</div>
+      <div class="brand-badge">CW3</div>
       <div>
-        <h1>آکادمی راهبردی و ایجنت جنگ شناختی (نسخه ۲.۰)</h1>
-        <p>تلفیق جامع ۸ منبع مرجع (ناتو ۲۰۲۵، علوم شناختی، عملیات روانی، سواد خبری و نبردهای ایران ۱۴۰۴–۱۴۰۵)</p>
+        <h1>آکادمی جامع و ایجنت راهبردی جنگ شناختی (نسخه ۳.۰)</h1>
+        <p>مرجع کامل دانشگاهی و عملیاتی: ترکیب ادبیات بین‌المللی (NATO، RAND، DARPA، LikeWar) و منابع بومی ایران</p>
       </div>
     </div>
     <nav id="mainNav">
       <button class="nav-btn active" onclick="showTab('dashboard', this)">داشبورد و رصد روز</button>
-      <button class="nav-btn" onclick="showTab('curriculum', this)">۱۲ درسنامه جامع</button>
-      <button class="nav-btn" onclick="showTab('cases', this)">آرشیو ۱۲ پرونده مستند</button>
-      <button class="nav-btn" onclick="showTab('models', this)">مدل‌های تعاملی و شگردها</button>
-      <button class="nav-btn" onclick="showTab('agent', this)">ایجنت خودکار و تحلیلگر</button>
-      <button class="nav-btn" onclick="showTab('quiz', this)">آزمون و ۲۰ فلش‌کارت</button>
+      <button class="nav-btn" onclick="showTab('curriculum', this)">۱۶ درسنامه جامع</button>
+      <button class="nav-btn" onclick="showTab('library', this)">کتابخانه و منابع مرجع</button>
+      <button class="nav-btn" onclick="showTab('cases', this)">آرشیو مصادیق</button>
+      <button class="nav-btn" onclick="showTab('models', this)">مدل‌های تعاملی</button>
+      <button class="nav-btn" onclick="showTab('agent', this)">ایجنت و تحلیلگر</button>
+      <button class="nav-btn" onclick="showTab('quiz', this)">آزمون و فلش‌کارت</button>
     </nav>
   </header>
 
@@ -153,15 +183,15 @@
     <section id="dashboard" class="section active">
       <div class="grid grid-3" style="margin-bottom: 14px;">
         <div class="card">
-          <h3>پیشرفت مسیر ۶ فازی</h3>
+          <h3>پیشرفت مسیر جامع</h3>
           <div class="stat-num" id="statProgress">0%</div>
           <div class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
-          <p style="font-size:12px;color:var(--muted)" id="statLessons">0 از 12 درسنامه تکمیل شده</p>
+          <p style="font-size:12px;color:var(--muted)" id="statLessons">0 از 16 درسنامه تکمیل شده</p>
         </div>
         <div class="card">
           <h3>بانک پرونده‌ها و مصادیق</h3>
           <div class="stat-num" id="statCases">12</div>
-          <p style="font-size:12px;color:var(--muted)">مستند به ۸ کتاب، گزارش ناتو ۲۰۲۵ و INSS</p>
+          <p style="font-size:12px;color:var(--muted)">مستند به اسناد ناتو، RAND، INSS و نبردهای ایران</p>
         </div>
         <div class="card">
           <h3>بهترین نمره آزمون</h3>
@@ -172,28 +202,14 @@
 
       <div class="card" style="margin-bottom: 14px; border-color: var(--gold);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2 style="color:var(--gold); margin:0;">بسته رصد و آموزش روزانه (خروجی ایجنت)</h2>
+          <h2 style="color:var(--gold); margin:0;">بسته رصد و آموزش روزانه (خروجی خودکار ایجنت)</h2>
           <button class="btn btn-gold" onclick="loadDailyFeed(true)">بروزرسانی فید ایجنت ↻</button>
         </div>
         <div id="dailyFeedBox">
           <div class="callout gold">
-            <strong>گزارش پیش‌فرض امروز (تطبیقی با نبردهای ترکیبی ۱۴۰۴–۱۴۰۵):</strong><br/>
-            تمرکز اصلی کمپین‌های شناختی فعال، بر <strong>پمپاژ هم‌زمان مثلث ترس–ناامیدی–بی‌اعتمادی</strong> (الگوی گزارش ژوئن ۲۰۲۵ INSS) و <strong>تبدیل پیروزی میدانی به روایت شکست یا خیانت</strong> از طریق اقلیت‌های پرصدا و «فیلترینگ حبابی» است. برای دریافت رصد زنده خودکار از سرور یا API، به تب «ایجنت خودکار» بروید.
+            <strong>گزارش پیش‌فرض ایجنت (تلفیق رصد بین‌المللی و بومی):</strong><br/>
+            ایجنت روزانه با اسکن هم‌زمان فیدهای <strong>NATO، RAND، Defense One، Al Jazeera، تسنیم، مهر و ایرنا</strong>، روندهای جنگ روایت‌ها، عملیات روانی اقتصادی و الگوهای «جریان تحریف» را تحلیل می‌کند. برای دیدن آخرین خروجی زنده، دکمه «بروزرسانی فید ایجنت» را بزنید.
           </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>منابع مرجع تزریق‌شده در این نسخه (بدون نیاز به ورود دستی شما)</h2>
-        <div class="grid grid-2" style="font-size:13px; color:var(--muted);">
-          <div>• گزارش دانشمند ارشد ناتو (NATO STO Chief Scientist Report 2025)</div>
-          <div>• سند کلاسیک جنگ شناختی ناتو و مدل خانه HFM-ST-356</div>
-          <div>• کتاب «علوم شناختی در جنگ شناختی» (محمد جوانی)</div>
-          <div>• کتاب «رسانه‌های خبری در ناآرامی‌های اجتماعی» (سواد خبری و شایعه)</div>
-          <div>• کتاب «تکنیک‌های رسانه و عملیات روانی» (احمد قدیری ابیانه)</div>
-          <div>• کتاب «روان‌شناسی شناختی ارتباطات جمعی» (جانسون، جمیسون و والدمن)</div>
-          <div>• کتاب «جنگ شناختی دشمن» (فیلترینگ حبابی و الگوی مصرف)</div>
-          <div>• دو درس‌گفتار تحلیلی نبردهای ترکیبی ایران (۱۴۰۴–۱۴۰۵)</div>
         </div>
       </div>
     </section>
@@ -201,7 +217,7 @@
     <!-- CURRICULUM -->
     <section id="curriculum" class="section">
       <div class="card">
-        <h2>مسیر یادگیری جامع از صفر تا صد (۶ فاز — ۱۲ درسنامه کامل)</h2>
+        <h2>مسیر یادگیری صفر تا صد (۶ فاز — ۱۶ درسنامه بین‌المللی و ایرانی)</h2>
         <div class="filter-row" id="phaseFilters"></div>
         <div id="lessonList"></div>
       </div>
@@ -215,11 +231,46 @@
         </div>
         <div id="lvBody"></div>
         <div style="margin-top:20px; border-top:1px solid var(--border); padding-top:14px;">
-          <h3>یادداشت شخصی استاد (برای تدریس و سخنرانی)</h3>
-          <textarea id="lvNote" rows="3" placeholder="نکات تکمیلی، مثال‌های کلاسی یا ایده‌های مقاله خود را اینجا ذخیره کنید..."></textarea>
+          <h3>یادداشت شخصی استاد (برای ارائه دانشگاهی و سخنرانی)</h3>
+          <textarea id="lvNote" rows="3" placeholder="یادداشت‌های تخصصی خود را اینجا ذخیره کنید..."></textarea>
           <button class="btn btn-outline" onclick="saveNote()">ذخیره یادداشت</button>
           <span id="noteSavedMsg" style="font-size:12px; color:var(--success); margin-right:10px;"></span>
         </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY & BIBLIOGRAPHY -->
+    <section id="library" class="section">
+      <div class="card" style="margin-bottom:14px;">
+        <h2>کتابخانه جامع مرجع: کتب، مقالات و اسناد کلیدی بین‌المللی</h2>
+        <table>
+          <thead><tr><th>عنوان اثر / سند</th><th>نویسنده / نهاد</th><th>محور اصلی و جایگاه علمی</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cognitive Warfare (2021)</strong></td><td>Bernard Claverie & François du Cluzel (NATO Innovation Hub)</td><td>نخستین سند جامع مفهومی‌سازی جنگ شناختی به عنوان «حوزه ششم نبرد» در کنار زمین، دریا، هوا، فضا و سایبر.</td></tr>
+            <tr><td><strong>NATO STO Chief Scientist Report (2025) & HFM-ST-356</strong></td><td>Stian Søndergaard / سازمان علم و فناوری ناتو</td><td>تدوین مدل خانه جنگ شناختی، ۲۰ پروژه تحقیقاتی در ۲۶ کشور و تعریف «برتری شناختی» (Cognitive Superiority) در MDO.</td></tr>
+            <tr><td><strong>LikeWar: The Weaponization of Social Media</strong></td><td>P.W. Singer & Emerson T. Brooking</td><td>بررسی چگونگی تبدیل شبکه‌های اجتماعی به میدان جنگ، الگوریتم‌های خشم، ترول‌ها و فتح افکار عمومی.</td></tr>
+            <tr><td><strong>War in 140 Characters</strong></td><td>David Patrikarakos</td><td>مطالعه میدانی جنگ روایت‌ها و نقش «شهروندان شبکه‌ای» (Homo Digitalis) در تغییر معادلات جنگ‌های مدرن.</td></tr>
+            <tr><td><strong>The Virtual Weapon and International Order</strong></td><td>Lucas Kello (دانشگاه آکسفورد)</td><td>تحلیل عملیات‌های زیر آستانه جنگ مسلحانه (Sub-threshold / Unpeace) و ابهام راهبردی در فضای سایبری-شناختی.</td></tr>
+            <tr><td><strong>RAND Cognitive Security & Information Operations Series</strong></td><td>اندیشکده RAND (آمریکا)</td><td>پژوهش‌های کاربردی درباره «شلنگ آتش‌نشانی دروغ» (Firehose of Falsehood) و سنجش تاب‌آوری شناختی جوامع.</td></tr>
+            <tr><td><strong>DARPA Narrative Networks (N2) & Neurotechnology</strong></td><td>آژانس پروژه‌های تحقیقاتی پیشرفته دفاعی آمریکا</td><td>بررسی تأثیر روایت‌ها بر عصب‌شناسی مغز، اکسی‌توسین، تعلیق ناباوری و مدل‌سازی کمی اثرات روایی.</td></tr>
+            <tr><td><strong>The Cognitive Psychology of Mass Communication</strong></td><td>R.J. Harris / M.K. Johnson / Jamieson & Waldman</td><td>مبانی روان‌شناختی پایش واقعیت (Reality Monitoring)، سردرگمی منبع، قاب‌بندی رسانه‌ای و تأثیر تلویزیون و رسانه بر ادراک.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>کتابخانه جامع مرجع: آثار، اندیشمندان و اسناد تخصصی ایرانی</h2>
+        <table>
+          <thead><tr><th>عنوان اثر / محور پژوهشی</th><th>پژوهشگر / نهاد</th><th>کاربرد در تحلیل محیط راهبردی ایران</th></tr></thead>
+          <tbody>
+            <tr><td><strong>مبانی و دکترین «جنگ ترکیبی» و «جریان تحریف»</strong></td><td>بیانات و اندیشه‌های راهبردی رهبر انقلاب اسلامی</td><td>تبیین سازمان‌یافتگی «جریان تحریف» با دو مأموریت اصلی: ۱) امیدزدایی و القای یأس، ۲) آدرس غلط دادن درباره منشأ مشکلات و راه‌حل‌ها.</td></tr>
+            <tr><td><strong>علوم شناختی در جنگ شناختی</strong></td><td>محمد جوانی</td><td>پیوند زیرشاخه‌های علوم شناختی، ابزارهای عصب‌نگاری (EEG و fMRI) و سوگیری‌های ذهن با علوم دفاعی.</td></tr>
+            <tr><td><strong>رسانه‌های خبری در ناآرامی‌های اجتماعی</strong></td><td>پژوهش‌های حوزه سواد خبری و امنیت رسانه</td><td>تحلیل شیوه‌های عملیات روانی در خبر، آناتومی شایعه، گزارشگری گردشی و راهکارهای سواد خبری.</td></tr>
+            <tr><td><strong>تکنیک‌های رسانه و عملیات روانی</strong></td><td>احمد قدیری ابیانه</td><td>کالبدشکافی شگردهای تدوین، تقدم و تأخر تصویر، مخاطب‌خواهی (برنامه نوبت شما) و تقابل رسانه‌ای.</td></tr>
+            <tr><td><strong>جنگ شناختی دشمن و الگوی مصرف</strong></td><td>پژوهش‌های راهبردی دفاع شناختی</td><td>بررسی فیلترینگ حبابی، الگوریتم‌های هوش مصنوعی پلتفرم‌ها و بازسازی اعتماد به تولید و توان داخلی.</td></tr>
+            <tr><td><strong>پژوهش‌های پژوهشکده علوم شناختی و دانشگاه عالی دفاع ملی</strong></td><td>هیات علمی و پژوهشگران دفاع شناختی ایران</td><td>بومی‌سازی مدل‌های عملیات روانی، پدافند غیرعامل شناختی و تحلیل نبردهای ترکیبی ۱۴۰۱ تا ۱۴۰۵.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -234,80 +285,61 @@
         <h3>افزودن مصداق جدید به آرشیو شخصی</h3>
         <div class="grid grid-2">
           <input id="cTitle" placeholder="عنوان کمپین یا مصداق" />
-          <input id="cTag" placeholder="دسته (مثلاً: جنگ روایت‌ها / عملیات روانی / ایران)" />
+          <input id="cTag" placeholder="دسته (مثلاً: ایران ۱۴۰۴–۱۴۰۵ / بین‌المللی / رسانه)" />
         </div>
         <textarea id="cDesc" rows="2" placeholder="شرح مصداق، مکانیسم شناختی و پاسخ پدافندی..."></textarea>
         <button class="btn" onclick="addCase()">ثبت در آرشیو</button>
       </div>
     </section>
 
-    <!-- MODELS & MEDIA PSYOPS -->
+    <!-- MODELS -->
     <section id="models" class="section">
       <div class="card" style="margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <h2 style="margin:0;">مدل تعاملی «خانه جنگ شناختی ناتو» (NATO STO HFM-ST-356)</h2>
           <div>
-            <button class="btn btn-outline" id="btnBlue" onclick="setTeamView('blue')">دیدگاه تیم آبی (پدافند)</button>
-            <button class="btn btn-gold" id="btnRed" onclick="setTeamView('red')">دیدگاه تیم قرمز (آفند)</button>
+            <button class="btn btn-outline" onclick="setTeamView('blue')">دیدگاه تیم آبی (پدافند)</button>
+            <button class="btn btn-gold" onclick="setTeamView('red')">دیدگاه تیم قرمز (آفند)</button>
           </div>
         </div>
         <p id="teamDesc" style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-          روی هر یک از ۷ لایه مدل خانه کلیک کنید تا شرح دقیق علمی آن از گزارش دانشمند ارشد ناتو (۲۰۲۵) نمایش داده شود.
+          روی هر یک از ۷ لایه مدل خانه کلیک کنید تا شرح دقیق علمی آن نمایش داده شود.
         </p>
         <div id="houseBars"></div>
         <div id="houseDetail" class="callout" style="display:none;"></div>
       </div>
 
-      <div class="card" style="margin-bottom:14px;">
-        <h2>دایرةالمعارف کاربردی شگردهای عملیات روانی در رسانه و خبر</h2>
-        <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">برگرفته از کتب «رسانه‌های خبری در ناآرامی‌های اجتماعی» و «تکنیک‌های رسانه و عملیات روانی (قدیری ابیانه)»:</p>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr><th>شگرد رسانه‌ای</th><th>مکانیسم اثرگذاری بر ذهن مخاطب</th><th>راهکار پدافندی و خنثی‌سازی</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>مخاطب‌خواهی و نزدیکی منبع</strong></td><td>استفاده از عبارات «مردم می‌گویند»، لهجه‌های بومی و برنامه‌هایی مثل «نوبت شما» (چیدمان مهندسی‌شده ۸۰٪ مخالف و ۲۰٪ موافق) برای سفیدسازی و ادعای بی‌طرفی.</td><td>آشکارسازی مهندسی چیدمان پیام‌ها و تحلیل نسبت عددی تماس‌ها و مواضع.</td></tr>
-              <tr><td><strong>اثر تقدم (Primacy Effect)</strong></td><td>اولین خبر دریافتی، چارچوب ذهنی (فیلتر) می‌سازد و تمام اخبار بعدی از صافی آن قضاوت می‌شوند (مثل چکیدن قطره جوهر در آب).</td><td>پرهیز از قضاوت بر مبنای خبر اول و انتظار برای تکمیل داده‌ها از منابع متعدد.</td></tr>
-              <tr><td><strong>پنهان‌سازی منبع و گزارشگری گردشی</strong></td><td>عباراتی مثل «یک منبع آگاه» یا درج خبر تأییدنشده در ویکی‌پدیا، بازتاب آن در رسانه و ارجاع مجدد ویکی‌پدیا به همان رسانه (Circular Reporting).</td><td>ردیابی منشأ اولیه (Source Tracking) و بی‌اعتبار دانستن ادعاهای بی‌منبع.</td></tr>
-              <tr><td><strong>تقدم و تأخر در تدوین تصاویر</strong></td><td>پخش هجوم پلیس پیش از نمایش پرتاب اشیا توسط آشوبگران، نگاه مخاطب را کاملاً علیه پلیس مهندسی می‌کند.</td><td>مطالبه و انتشار ویدیوی کامل و بدون برش (پیش و پس از واقعه).</td></tr>
-              <tr><td><strong>بار معنایی واژگان (Framing)</strong></td><td>جایگزینی واژگان منفی به جای خنثی یا مثبت (مثلاً «تبانی» به جای «همکاری»؛ «رشد» کمی به جای «توسعه» کیفی).</td><td>مهارت «بازنویسی ذهنی خبر با سوگیری مخالف» برای خنثی‌سازی اقناع.</td></tr>
-              <tr><td><strong>پیش‌گویی فاجعه‌آمیز و مارپیچ سکوت</strong></td><td>تکرار مداوم «حوادث ناگوار در راه است» برای خلق ترس و به انفعال کشاندن اکثریت جامعه.</td><td>نمایش آرامش و زندگی عادی، طنز رسانه‌ای هوشمند و ایجاد «دوراهی حماقت–دانایی».</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
       <div class="card">
-        <h2>ماتریس ۵ گونه جنگ و چرخه OODA</h2>
+        <h2>ماتریس شگردهای عملیات روانی و راهکارهای خنثی‌سازی</h2>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>ویژگی</th><th>جنگ روانی</th><th>الکترونیک</th><th>سایبری</th><th>اطلاعاتی</th><th>شناختی</th></tr></thead>
+            <thead><tr><th>شگرد رسانه‌ای / شناختی</th><th>مکانیسم اثرگذاری بر ذهن</th><th>راهکار پدافندی</th></tr></thead>
             <tbody>
-              <tr><td>استفاده از روندها و کلان‌داده</td><td>-</td><td>-</td><td>✔</td><td>✔</td><td>✔</td></tr>
-              <tr><td>سروکار با افکار و رفتار</td><td>✔</td><td>-</td><td>-</td><td>-</td><td>✔</td></tr>
-              <tr><td>دسترسی توده‌ای فوق‌العاده</td><td>-</td><td>-</td><td>✔</td><td>-</td><td>✔</td></tr>
-              <tr><td>تمرکز بر گردش اطلاعات</td><td>✔</td><td>✔</td><td>-</td><td>✔</td><td>✔</td></tr>
+              <tr><td><strong>جریان تحریف (امیدزدایی و آدرس غلط)</strong></td><td>منحرف کردن ذهن از علت اصلی مشکلات (تحریم و جنگ ترکیبی) و القای بن‌بست مطلق.</td><td>تبیین مستند ریشه مسائل، نمایش دستاوردهای واقعی و شکستن انفعال.</td></tr>
+              <tr><td><strong>شلنگ آتش‌نشانی دروغ (RAND)</strong></td><td>تولید پرسرعت، تکراری و بی‌قیدوشرط روایت‌های متعارض بدون تعهد به واقعیت برای اشباع ذهن.</td><td>عدم ورود به بازی واکنشیِ تک‌تک شایعات و تمرکز بر روایت مرجع و شفاف.</td></tr>
+              <tr><td><strong>مخاطب‌خواهی و سفیدسازی (نوبت شما)</strong></td><td>چیدمان ۸۰٪ مخالف و ۲۰٪ موافق برای القای بی‌طرفی رسانه معاند.</td><td>افشای مهندسی نسبت پیام‌ها و آموزش سواد رسانه‌ای.</td></tr>
+              <tr><td><strong>تقدم و تأخر تدوین تصاویر</strong></td><td>پخش برخورد پلیس پیش از نمایش خشونت آشوبگران برای جابه‌جایی ظالم و مظلوم.</td><td>انتشار فوری ویدیوی کامل و زمان‌بندی‌شده پیش و پس از حادثه.</td></tr>
+              <tr><td><strong>گزارشگری گردشی (Circular Reporting)</strong></td><td>ارجاع چرخه‌ای خبر جعلی میان ویکی‌پدیا و رسانه‌ها برای خلق اعتبار کاذب.</td><td>ردیابی منشأ اولیه (Source Tracking) و جستجوی معکوس تصویر.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- AUTONOMOUS AGENT & ANALYZER -->
+    <!-- AGENT -->
     <section id="agent" class="section">
       <div class="card" style="margin-bottom:14px;">
-        <h2>اتصال موتور هوشمند ایجنت (بدون فیلتر در ایران)</h2>
+        <h2>اتصال موتور هوشمند ایجنت</h2>
         <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
-          برای فعال‌سازی «رصد روزانه هوشمند»، «کالبدشکافی خودکار توییت‌ها» و «مربی مناظره»، کلید API یک سرویس داخلی (مثل <strong>AvalAI</strong> یا <strong>GapGPT</strong>) را یک‌بار اینجا ذخیره کنید. اگر بسته PWA را روی لیارا یا گیت‌هاب مستقر کنید، اسکریپت <code>daily_agent.py</code> هر روز صبح به‌صورت خودکار اخبار را رصد و فایل <code>daily_feed.json</code> را بروزرسانی می‌کند.
+          بخش رصد روزانه خودکار از طریق <strong>GitHub Actions</strong> هر روز صبح بدون دخالت شما اجرا می‌شود. برای فعال‌سازی تحلیل دستی توییت‌ها و مناظره در کادرهای پایین، آدرس <code>https://models.github.ai/inference</code> و توکن رایگان گیت‌هاب خود را وارد کنید.
         </p>
         <div class="grid grid-2">
-          <input id="apiBase" placeholder="Base URL (مثلاً: https://api.avalai.ir/v1)" />
-          <input id="apiKey" type="password" placeholder="API Key (sk-...)" />
+          <input id="apiBase" placeholder="Base URL (مثلاً: https://models.github.ai/inference)" />
+          <input id="apiKey" type="password" placeholder="Token / API Key" />
         </div>
         <div class="grid grid-2">
-          <input id="apiModel" placeholder="مدل (مثلاً: gemini-2.5-flash یا gpt-4o-mini)" value="gpt-4o-mini" />
-          <button class="btn btn-outline" onclick="saveApiConfig()">ذخیره کلید ایجنت</button>
+          <input id="apiModel" placeholder="مدل (مثلاً: openai/gpt-4o-mini)" value="openai/gpt-4o-mini" />
+          <button class="btn btn-outline" onclick="saveApiConfig()">ذخیره تنظیمات اتصال</button>
         </div>
         <span id="apiMsg" style="font-size:12px; color:var(--success);"></span>
       </div>
@@ -317,18 +349,17 @@
           <h2>۱. ایجنت کالبدشکافی ۵لایه خبر و توییت</h2>
           <textarea id="labInput" rows="4" placeholder="متن هر توییت، خبر یا شایعه روز را وارد کنید..."></textarea>
           <button class="btn btn-gold" onclick="runAgent('analyze')">کالبدشکافی شناختی</button>
-          <button class="btn btn-outline" onclick="saveAnalysisAsCase()">ذخیره خروجی در آرشیو</button>
+          <button class="btn btn-outline" onclick="saveAnalysisAsCase()">ذخیره در آرشیو</button>
           <div id="labOutput" class="ai-output">آماده تحلیل...</div>
         </div>
-
         <div class="card">
-          <h2>۲. ایجنت تولید بسته آموزشی و مناظره روز</h2>
-          <input id="debateTopic" placeholder="موضوع دلخواه (مثلاً: پاسخ به شبهه بی‌طرفی رسانه‌های غربی یا جنگ روایت‌ها)" />
+          <h2>۲. ایجنت تولید بسته آموزشی و مناظره دانشگاهی</h2>
+          <input id="debateTopic" placeholder="موضوع دلخواه برای ارائه یا مناظره..." />
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-purple" onclick="runAgent('daily')">تولید بسته آموزشی امروز</button>
             <button class="btn" onclick="runAgent('debate')">شبیه‌سازی سؤال چالشی دانشجو</button>
           </div>
-          <div id="agentOutput" class="ai-output">روی یکی از دکمه‌ها کلیک کنید تا ایجنت بسته آموزشی یا تمرین مناظره بسازد...</div>
+          <div id="agentOutput" class="ai-output">روی یکی از دکمه‌ها کلیک کنید...</div>
         </div>
       </div>
     </section>
@@ -337,7 +368,7 @@
     <section id="quiz" class="section">
       <div class="grid grid-2">
         <div class="card">
-          <h2>۲۰ فلش‌کارت دوزبانه تخصصی (کلیک برای مشاهده پاسخ)</h2>
+          <h2>۲۰ فلش‌کارت دوزبانه تخصصی</h2>
           <div class="flashcard" onclick="flipCard()">
             <div id="fcFront" style="font-size:18px; font-weight:bold;"></div>
             <div id="fcEn" class="en"></div>
@@ -349,178 +380,155 @@
             <button class="btn" onclick="nextCard()">بعدی</button>
           </div>
         </div>
-
         <div class="card">
-          <h2>آزمون ۱۲ سؤالی جامع (با تحلیل پاسخ)</h2>
+          <h2>آزمون ۱۲ سؤالی جامع</h2>
           <div id="quizBox"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>آکادمی راهبردی و ایجنت جنگ شناختی — نسخه ۲.۰ جامع (مبتنی بر ۸ منبع مرجع دانشگاهی و راهبردی)</footer>
+  <footer>آکادمی راهبردی و ایجنت جنگ شناختی — نسخه ۳.۰ جامع (پوشش کامل منابع بین‌المللی و ایرانی)</footer>
 
   <script>
     const lessons = [
       {
-        id: 'l1', phase: 'فاز ۱: علوم شناختی و مغز', source: 'علوم شناختی در جنگ شناختی (محمد جوانی)',
-        title: '۱. چیستی علوم شناختی، زیرشاخه‌ها و مغز به عنوان میدان نبرد قرن ۲۱',
-        body: `<p>علوم شناختی به مطالعه ذهن و تفکر برآمده از مغز می‌پردازد و زیرشاخه‌هایی چون <strong>روان‌شناسی شناختی، عصب‌شناسی شناختی، زبان‌شناسی شناختی، شناخت اجتماعی، اقتصاد شناختی و علوم دفاع شناختی</strong> را در بر می‌گیرد.</p>
-        <p>مغز انسان میدان اصلی جنگ قرن ۲۱ است؛ حتی فتوحات نظامی نیز وابسته به کیفیت دستکاری در عملکرد مغزها، ایجاد خطای محاسباتی در فرماندهان دشمن و دستکاری در ادراک ناظران بیرونی است.</p>
-        <div class="callout"><strong>کارویژه‌های جنگ شناختی:</strong> تغییر نگرش در جامعه هدف، اختلال در دستگاه محاسباتی، اثربخش نمودن جنگ اطلاعاتی، قطبی و رادیکال‌سازی، ایجاد گسست عاطفی-ادراکی میان توده‌ها و حاکمیت و زوال سرمایه‌های فرهنگی-اجتماعی.</div>`
+        id: 'l1', phase: 'فاز ۱: علوم اعصاب و شناخت', source: 'علوم شناختی (محمد جوانی) + DARPA N2',
+        title: '۱. مغز به عنوان میدان نبرد قرن ۲۱ و زیرشاخه‌های علوم شناختی',
+        body: `<p>علوم شناختی به مطالعه ذهن و تفکر برآمده از مغز می‌پردازد و شاخه‌هایی چون <strong>روان‌شناسی شناختی، عصب‌شناسی شناختی، زبان‌شناسی شناختی، شناخت اجتماعی، اقتصاد شناختی و علوم دفاع شناختی</strong> را شامل می‌شود.</p>
+        <p>به تعبیر دکترین‌های نوین، مغز انسان میدان اصلی نبرد قرن ۲۱ است و فتوحات نظامی نیز وابسته به کیفیت دستکاری در عملکرد مغزها و ایجاد خطای محاسباتی در فرماندهان و ناظران است.</p>`
       },
       {
-        id: 'l2', phase: 'فاز ۱: علوم شناختی و مغز', source: 'پژوهش‌های ۲۰۲۶ + علوم شناختی + روان‌شناسی ارتباطات جمعی',
-        title: '۲. سوگیری‌های کلیدی ذهن، مدل «بسته رویداد» و پایش واقعیت',
-        body: `<p>آسیب‌پذیری‌های شناختی انسان بستر اصلی عملیات دشمن هستند. پنج سوگیری و مکانیسم بنیادین عبارت‌اند از:</p>
+        id: 'l2', phase: 'فاز ۱: علوم اعصاب و شناخت', source: 'علوم شناختی (EEG / fMRI) + پژوهش‌های ۲۰۲۶',
+        title: '۲. ابزارهای عصب‌نگاری (EEG و fMRI)، مدل «بسته رویداد» و سوگیری‌ها',
+        body: `<p>در پژوهش‌های نورومارکتینگ و عملیات شناختی از ابزارهایی مانند <strong>الکتروانسفالوگرافی (EEG)</strong> (ثبت امواج مغزی تا ۱۰ هزار بار در ثانیه برای سنجش واکنش آنی به محرک رسانه‌ای) و <strong>fMRI</strong> (مکان‌یابی دقیق نواحی برانگیخته مغز) استفاده می‌شود.</p>
         <ul>
-          <li><strong>مدل «بسته رویداد» (Event Package - ۲۰۲۶):</strong> مغز رویدادها را نه به صورت گزاره منفرد، بلکه در شبکه‌ای از پیوندهای علی، زمانی و مکانی ذخیره می‌کند و نسبت به آن تعلق هویتی می‌سازد.</li>
-          <li><strong>سوگیری تأییدی (Confirmation Bias):</strong> پذیرش بی‌شاهد اخبار همسو با باورهای قبلی و رد شواهد متقن مخالف.</li>
-          <li><strong>سوگیری منفی‌نگری (Negativity Bias):</strong> وزن‌دهی بیشتر ذهن به اخبار منفی؛ حتی با کاهش آمار واقعی جرم، انتشار خبر منفی حس ناامنی ایجاد می‌کند.</li>
-          <li><strong>سوگیری فروپاشی‌انگاری (Declinism) و بازماندگی (Survival Bias):</strong> بدبینی افراطی نسبت به آینده و خطای تمرکز صرف بر نمونه‌های خاص.</li>
-          <li><strong>پایش واقعیت (Reality Monitoring - جانسون ۲۰۰۷) و سردرگمی منبع (گاربی و یگیام ۲۰۰۷):</strong> مغز انسان در تفکیک منبع خبر معتبر از تبلیغات شبه‌خبری خطا می‌کند و با گذشت یک هفته منبع اصلی را فراموش می‌کند.</li>
+          <li><strong>مدل «بسته رویداد» (Event Package - ۲۰۲۶):</strong> مغز رویدادها را به صورت شبکه‌ای از پیوندهای علی، زمانی و مکانی ذخیره می‌کند و نسبت به آن تعلق هویتی می‌سازد.</li>
+          <li><strong>سوگیری‌های کلیدی:</strong> سوگیری تأییدی (Confirmation Bias)، منفی‌نگری (Negativity Bias)، فروپاشی‌انگاری (Declinism) و پایش واقعیت (Reality Monitoring).</li>
         </ul>`
       },
       {
-        id: 'l3', phase: 'فاز ۲: دکترین و اسناد ناتو', source: 'گزارش دانشمند ارشد ناتو ۲۰۲۵ (NATO STO)',
-        title: '۳. گزارش دانشمند ارشد ناتو (۲۰۲۵): از PsyOps و InfoOps تا برتری شناختی',
-        body: `<p>بر اساس گزارش رسمی دانشمند ارشد ناتو (استین سوندرگارد، ۲۰۲۵)، ناتو از سال ۲۰۲۲ جنگ شناختی را به عنوان چالش راهبردی برنامه کاری مشترک (CPoW) تعریف کرده و ۲۰ پروژه تحقیقاتی با حضور بیش از ۲۰۰ متخصص از ۲۶ کشور اجرا کرده است.</p>
-        <p><strong>تمایز کلیدی ناتو:</strong> جنگ شناختی فراتر از عملیات روانی (PsyOps)، عملیات اطلاعاتی (InfoOps) و ارتباطات راهبردی (STRATCOM) است؛ زیرا به صورت فرابُعدی در «عملیات چندحوزه‌ای» (MDO)، هم نظامیان و هم غیرنظامیان را در زیر آستانه جنگ مسلحانه هدف می‌گیرد.</p>
-        <div class="callout gold"><strong>سه کارکرد کلان جنگ شناختی در دکترین STO ناتو:</strong><br/>۱. تضعیف قابلیت‌های حریف (Degrade adversaries)<br/>۲. ارتقای شناخت انسانی و فناورانه (Improve human & tech cognition)<br/>۳. تاب‌آوری و بازیابی عملکرد (Withstand & recover resilience)</div>`
+        id: 'l3', phase: 'فاز ۲: دکترین‌های بین‌المللی', source: 'Claverie & du Cluzel (2021) + NATO STO (2025)',
+        title: '۳. سند ناتو ۲۰۲۱ و گزارش دانشمند ارشد ناتو ۲۰۲۵: حوزه ششم نبرد',
+        body: `<p>برنارد کلَوری و فرانسوا دو کلوزل (۲۰۲۱) جنگ شناختی را به عنوان <strong>«حوزه ششم نبرد»</strong> معرفی کردند که در آن مغز انسان میدان نبرد است. در گزارش دانشمند ارشد ناتو (استین سوندرگارد، ۲۰۲۵)، ناتو با اجرای ۲۰ پروژه تحقیقاتی در ۲۶ کشور، هدف را کسب <strong>«برتری شناختی» (Cognitive Superiority)</strong> در عملیات چندحوزه‌ای (MDO) تعیین کرده است.</p>
+        <div class="callout gold"><strong>سه کارکرد کلان STO ناتو:</strong> ۱) تضعیف قابلیت‌های حریف (Degrade)، ۲) ارتقای شناخت انسانی و فناورانه (Improve)، ۳) تاب‌آوری و بازیابی عملکرد (Resilience).</div>`
       },
       {
-        id: 'l4', phase: 'فاز ۲: دکترین و اسناد ناتو', source: 'سند کلاسیک ناتو + درس‌گفتار اول',
-        title: '۴. مرز جنگ اطلاعاتی و شناختی؛ سلاح‌سازی از افکار عمومی',
-        body: `<p>جنگ شناختی منازعه‌ای برای کنترل یا تغییر نحوه واکنش رفتاری افراد به اطلاعات است. تا وقتی صرفاً خبر تزریق می‌شود، در لایه <strong>جنگ اطلاعاتی</strong> هستیم؛ اما وقتی محتوای هیجانی، شهروند را وادار به هجوم به فروشگاه‌ها، خرید هیجانی دلار یا تجمع خیابانی می‌کند، عملیات <strong>جنگ شناختی</strong> محقق شده است.</p>
-        <p>هدف غایی سند ناتو: <em>خودتخریبی دشمن از درون</em> (Destroy themselves from the inside out) از طریق <strong>سلاح‌سازی از افکار عمومی</strong> (Weaponization of Public Opinion) با دو نوع کمپین: <strong>بی‌ثبات‌ساز (Destabilization)</strong> و <strong>اثرگذاری (Influence)</strong>.</p>`
-      },
-      {
-        id: 'l5', phase: 'فاز ۳: کمپین‌های بی‌ثبات‌ساز', source: 'سند ناتو + درس‌گفتار اول',
-        title: '۵. شبکه‌شناسی بازیگران و ۷ تاکتیک اجرایی ایجاد آشوب',
-        body: `<p>سند ناتو اسلحه شناختی را به دست ۳ دسته بازیگر می‌سپارد: ۱) کل جمعیت در شبکه‌های اجتماعی، ۲) رهبران رسمی (سیاسی، دینی، دانشگاهی)، و ۳) <strong>رهبران اجتماعی کمتر شناخته‌شده (Lesser-Known Social Leaders)</strong> شامل کانکتورها (ادمین کانال‌ها با قدرت شبکه‌ای به تعبیر کاستلز)، کارشناسان نوخاسته (تابع اصل بدنامی بهتر از گمنامی و رفتارهای فرقه‌ای) و فروشندگان/اینفلوئنسرهایی که در بحران یک‌شبه امنیتی می‌شوند.</p>
-        <div class="callout"><strong>سه‌گانه بی‌ثبات‌سازی ناتو:</strong> ۱) افت شدید تولید (ویترین خالی، انبار پر) ۲) زوال همکاری و سیاست‌پذیری جامعه ۳) انسداد اهداف مشترک.</div>
-        <p><strong>۷ تاکتیک ایجاد آشوب:</strong> افزایش قطبی‌شدگی، احیای منازعات قبلی، مشروعیت‌زدایی از رهبران، منزوی‌سازی معتدل‌ها، تخریب فعالیت‌های اقتصادی، تخریب زیرساخت رهبری اجتماعی و پریشان‌سازی ارتباطات.</p>`
-      },
-      {
-        id: 'l6', phase: 'فاز ۳: کمپین‌های بی‌ثبات‌ساز', source: 'درس‌گفتار دوم (ادبیات ۲۰۲۶) + جنگ شناختی دشمن',
-        title: '۶. قطبی‌شدگی عاطفی، ادبیات افراطی، اتاق پژواک و فیلترینگ حبابی',
-        body: `<p>تفاوت بنیادین میان «قطبی‌شدگی محتوایی» (اختلاف بر سر سیاست‌ها) و <strong>«قطبی‌شدگی عاطفی» (Affective Polarization)</strong> در آن است که در نوع عاطفی، رقیب به عنوان «خائن» و «دشمن» تعریف می‌شود و مرزهای خونین (هانتینگتون) شکل می‌گیرد.</p>
-        <p>پژوهش‌های جدید نشان می‌دهد جایگزینی «ادبیات روادارانه» با «ادبیات افراطی» منجر به <strong>قطبی‌شدگی پایدار و غیرقابل زوال</strong> می‌شود. هم‌زمان، هوش مصنوعی پلتفرم‌ها از طریق <strong>اتاق‌های پژواک (Echo Chambers)</strong> و <strong>فیلترینگ حبابی (Filter Bubbles)</strong> کاربر را در حباب فرهنگی و ایدئولوژیک محصور کرده و محتوای متعادل‌کننده را حذف می‌کنند.</p>`
-      },
-      {
-        id: 'l7', phase: 'فاز ۴: رسانه، خبر و عملیات روانی', source: 'رسانه‌های خبری در ناآرامی‌ها + قدیری ابیانه',
-        title: '۷. مهندسی خبر، قاب‌بندی (Framing) و شگردهای رسانه‌های معاند',
-        body: `<p>به تعبیر «کارل هوسمن» و «راجر فاولر»، خبر بازتاب صرف واقعیت نیست، بلکه یک ساختار اجتماعی گزینش‌شده و رمزگذاری‌شده است. مهم‌ترین شگردهای عملیات روانی در خبر عبارت‌اند از:</p>
+        id: 'l4', phase: 'فاز ۲: دکترین‌های بین‌المللی', source: 'Singer & Brooking (LikeWar) + Patrikarakos + RAND',
+        title: '۴. ادبیات کلاسیک غرب: LikeWar، شهروند شبکه‌ای و نظریه RAND',
+        body: `<p>در ادبیات پژوهشی غرب سه اثر بنیادین مسیر تحلیل عملیات شناختی را شکل داده‌اند:</p>
         <ul>
-          <li><strong>ادعای بی‌طرفی و مخاطب‌خواهی:</strong> استفاده از لهجه‌های بومی و برنامه‌هایی نظیر «نوبت شما» در بی‌بی‌سی فارسی با چیدمان مهندسی‌شده ۸۰٪ مخالف و ۲۰٪ موافق برای سفیدسازی.</li>
-          <li><strong>اثر تقدم (Primacy) و قاب‌بندی:</strong> همچون «قاب پینوکیو» در انتخابات آمریکا علیه ال گور (جمیسون و والدمن ۲۰۰۳) یا استفاده از بار معنایی واژگان (تبانی در برابر همکاری).</li>
-          <li><strong>تقدم و تأخر تدوین تصویر:</strong> جابه‌جایی ترتیب پخش خشونت در ناآرامی‌ها برای جابه‌جا کردن جایگاه ظالم و مظلوم در ذهن بیننده.</li>
+          <li><strong>کتاب LikeWar (سینگر و بروکینگ):</strong> نشان می‌دهد چگونه الگوریتم‌های شبکه‌های اجتماعی، خشم و دروغ را پاداش می‌دهند و «لایک» و «بازنشر» را به مهمات جنگی تبدیل می‌کنند.</li>
+          <li><strong>کتاب War in 140 Characters (پاتریکاراکوس):</strong> تبیین نقش «شهروند شبکه‌ای» (Homo Digitalis) که با یک گوشی هوشمند می‌تواند روایت یک جنگ نظامی را تغییر دهد.</li>
+          <li><strong>مدل «شلنگ آتش‌نشانی دروغ» (RAND):</strong> تولید انبوه، سریع و بی‌وقفه روایت‌های متناقض بدون پایبندی به حقیقت برای گیج کردن و اشباع ادراک مخاطب.</li>
         </ul>`
       },
       {
-        id: 'l8', phase: 'فاز ۴: رسانه، خبر و عملیات روانی', source: 'رسانه‌های خبری در ناآرامی‌های اجتماعی',
-        title: '۸. آناتومی شایعه، گزارشگری گردشی و ابزارهای راستی‌آزمایی',
-        body: `<p>شایعه در شرایط فشار روحی، سردرگمی و کمبود اطلاع‌رسانی رسمی به سرعت رشد می‌کند زیرا نیازهای هیجانی مردم را ارضا می‌نماید. یکی از ترفندهای پیچیده، <strong>گزارشگری گردشی (Circular Reporting)</strong> در ویکی‌پدیاست که یک ادعای بی‌اساس پس از بازتاب در یک مقاله، دوباره به عنوان سند معتبر به خود ویکی‌پدیا ارجاع داده می‌شود.</p>
-        <div class="callout"><strong>جعبه ابزار سواد خبری برای کشف شایعه:</strong><br/>۱. در شایعات تصویری: استفاده از «جستجوی معکوس تصویر» (Reverse Image Search) برای کشف منبع، تاریخ و تصویر اصلی.<br/>۲. در شایعات متنی: جستجوی بخش کلیدی متن در وبگاه‌های راستی‌آزمایی و کشف واژگان پنهان‌ساز منبع («یک منبع آگاه گفت...»).</div>`
+        id: 'l5', phase: 'فاز ۲: دکترین‌های بین‌المللی', source: 'سند کلاسیک ناتو + درس‌گفتار اول',
+        title: '۵. مرز جنگ اطلاعاتی و شناختی؛ سلاح‌سازی از افکار عمومی',
+        body: `<p>تا زمانی که صرفاً خبر تزریق می‌شود، در سطح <strong>جنگ اطلاعاتی</strong> هستیم؛ اما به محض اینکه محتوای هیجانی منجر به تغییر رفتار واقعی (مانند هجوم به فروشگاه‌ها در پی استراتژی دروازه‌های آهنین یا خرید هیجانی ارز) شود، وارد <strong>جنگ شناختی</strong> شده‌ایم.</p>
+        <p>هدف غایی ناتو: <em>خودتخریبی دشمن از درون</em> از طریق <strong>سلاح‌سازی از افکار عمومی</strong> (Weaponization of Public Opinion) در دو قالب کمپین‌های <strong>بی‌ثبات‌ساز</strong> و <strong>اثرگذاری</strong>.</p>`
       },
       {
-        id: 'l9', phase: 'فاز ۵: میدان راهبردی ایران', source: 'درس‌گفتار دوم (۱۴۰۴–۱۴۰۵) + سند ورمسر',
-        title: '۹. مشروعیت‌زدایی نهادی، ترور زرد و سند دیوید ورمسر',
-        body: `<p>نهادهای اجتماعی در بحران نقش «لنگرگاه ذهنی» جامعه را دارند. راهبرد نوین دشمن، <strong>بی‌صاحب و یتیم کردن جامعه در لحظه بحران</strong> از دو طریق است: حذف فیزیکی مراجع وحدت‌بخش و «ترور زرد» (تخریب آبرو و بایکوت سیستماتیک شخصیت‌های معتبر ملی).</p>
-        <p><strong>سند دیوید ورمسر (مشاور بولتون):</strong> او پس از شهادت حاج قاسم سلیمانی صراحتاً نوشت هدف اصلی ترور، محروم کردن جامعه ایران از یک عنصر وحدت‌بخش و قول معتبر در روز مبادا بود. با این حال، تاب‌آوری ایران پس از شهادت رهبر انقلاب در روز اول جنگ ۴۰ روزه، به پشتوانه ریشه‌داری تمدنی و زیرساخت تفکر شیعی، محاسبه دشمن را ناکام گذاشت.</p>`
+        id: 'l6', phase: 'فاز ۳: کمپین‌های بی‌ثبات‌ساز', source: 'سند ناتو + درس‌گفتار اول',
+        title: '۶. شبکه‌شناسی بازیگران و ۷ تاکتیک اجرایی ایجاد آشوب',
+        body: `<p>سند ناتو اسلحه شناختی را به دست ۳ دسته بازیگر می‌سپارد: ۱) کل جمعیت، ۲) رهبران رسمی، و ۳) <strong>رهبران اجتماعی کمتر شناخته‌شده (Lesser-Known Social Leaders)</strong> شامل کانکتورها (ادمین‌ها)، کارشناسان نوخاسته (تابع اصل بدنامی بهتر از گمنامی و رفتار فرقه‌ای) و اینفلوئنسرهایی که در بحران یک‌شبه امنیتی می‌شوند.</p>
+        <div class="callout"><strong>سه‌گانه بی‌ثبات‌سازی:</strong> ۱) افت شدید تولید (ویترین خالی، انبار پر) ۲) زوال همکاری و سیاست‌پذیری ۳) انسداد اهداف مشترک.</div>`
       },
       {
-        id: 'l10', phase: 'فاز ۵: میدان راهبردی ایران', source: 'گزارش INSS ۲۰۲۵ + درس‌گفتار دوم',
-        title: '۱۰. جنگ روایت‌ها، گزارش INSS و هم‌افزایی ترکیبی («تیر خلاص»)',
-        body: `<p>در آشفتگی ارتباطی، خطر بزرگ آن است که ملتی <strong>«جنگ برده در میدان نظامی» را در «میدان روایت» ببازد</strong>؛ چنان‌که در گزارش ۲۰۲۴ اروپا، ۵۰ رسانه با نفوذ در تلگرام روسیه، بسیج عمومی روس‌ها را تا پیش از بازپس‌گیری کنترل روایت مختل کردند.</p>
-        <p>طبق گزارش ژوئن ۲۰۲۵ اندیشکده <strong>INSS</strong> اسرائیل، هم‌زمان با جنگ ۱۲ روزه شبکه‌ای از پروفایل‌های جعلی برای پمپاژ <strong>مثلث ترس، ناامیدی و بی‌اعتمادی</strong> فعال شد. دشمن پس از جنگ ۱۲ روزه و ۴۰ روزه نتیجه گرفت پیش از ضربه نظامی بعدی باید ذهن جامعه ایران را تضعیف کند و سپس ترکیب «جنگ شناختی + اقتصادی + سایبری + ضربه زیرساختی» را به عنوان تیر خلاص اجرا نماید.</p>`
+        id: 'l7', phase: 'فاز ۳: کمپین‌های بی‌ثبات‌ساز', source: 'درس‌گفتار دوم (۲۰۲۶) + جنگ شناختی دشمن',
+        title: '۷. قطبی‌شدگی عاطفی، ادبیات افراطی، اتاق پژواک و فیلترینگ حبابی',
+        body: `<p>در <strong>قطبی‌شدگی عاطفی (Affective Polarization)</strong>، رقیب سیاسی به «خائن» و «دشمن» تبدیل می‌شود و مرزهای خونین (هانتینگتون) شکل می‌گیرد. پژوهش‌های جدید نشان می‌دهد جایگزینی ادبیات روادارانه با ادبیات افراطی منجر به <strong>قطبی‌شدگی پایدار و غیرقابل زوال</strong> می‌شود که با اتاق‌های پژواک و فیلترینگ حبابی الگوریتم‌ها تثبیت می‌گردد.</p>`
       },
       {
-        id: 'l11', phase: 'فاز ۶: پدافند شناختی و راهبری', source: 'رسانه‌های خبری + درس‌گفتارها + ناتو ۲۰۲۵',
-        title: '۱۱. تاکتیک‌های عملیاتی پدافند شناختی و خنثی‌سازی عملیات روانی',
-        body: `<p>برای خروج از چرخه «جنگ – اختلاف داخلی» و ایجاد پدافند ذهنی، پنج راهبرد عملیاتی ضروری است:</p>
+        id: 'l8', phase: 'فاز ۴: رسانه و عملیات روانی', source: 'رسانه‌های خبری + قدیری ابیانه',
+        title: '۸. شگردهای عملیات روانی در خبر: مخاطب‌خواهی، قاب‌بندی و تدوین',
+        body: `<p>مهم‌ترین تکنیک‌های رسانه‌های معاند برای مهندسی ادراک عبارت‌اند از: <strong>ادعای بی‌طرفی و مخاطب‌خواهی</strong> (نظیر برنامه «نوبت شما» با چیدمان مهندسی‌شده ۸۰٪ مخالف و ۲۰٪ موافق)، <strong>اثر تقدم (Primacy)</strong>، <strong>قاب‌بندی معنایی واژگان</strong> (تبانی به جای همکاری) و <strong>تقدم و تأخر تدوین تصاویر</strong> در درگیری‌ها.</p>`
+      },
+      {
+        id: 'l9', phase: 'فاز ۴: رسانه و عملیات روانی', source: 'رسانه‌های خبری در ناآرامی‌های اجتماعی',
+        title: '۹. آناتومی شایعه، گزارشگری گردشی و ابزارهای سواد خبری',
+        body: `<p>در ترفند <strong>گزارشگری گردشی (Circular Reporting)</strong>، یک ادعای تأییدنشده در ویکی‌پدیا درج می‌شود، سپس در یک مقاله رسانه‌ای نقل می‌گردد و مجدداً ویکی‌پدیا به همان مقاله ارجاع می‌دهد! ابزارهای کشف شامل <strong>جستجوی معکوس تصویر</strong> و ردیابی واژگان پنهان‌ساز منبع («یک منبع آگاه») است.</p>`
+      },
+      {
+        id: 'l10', phase: 'فاز ۵: میدان راهبردی ایران', source: 'اندیشه راهبردی انقلاب + منابع بومی',
+        title: '۱۰. دکترین «جریان تحریف» و جنگ ترکیبی علیه ایران',
+        body: `<p>تحریف صرفاً یک خطای خبری مقطعی نیست، بلکه یک <strong>«جریان سازمان‌یافته، هدفمند و مستمر»</strong> با ایادی بیرونی و درونی است که دو مأموریت محوری دارد:</p>
         <ul>
-          <li><strong>ایجاد دوراهی «حماقت–دانایی»:</strong> القای این هنجار که باور و بازنشر خبر جعلی نشانه ساده‌لوحی و نقد مستدل آن نشانه هوشمندی است.</li>
-          <li><strong>استفاده هوشمند از طنز رسانه‌ای:</strong> کاهش غلظت جنگ روانی و ابلهانه جلوه دادن پروژه‌های دشمن.</li>
-          <li><strong>بازنویسی ذهنی با سوگیری مخالف:</strong> تمرین کلیدی سواد خبری؛ به محض تشخیص سوگیری پیام، اثر اقناعی آن سقوط می‌کند.</li>
-          <li><strong>تغییر الگوی شناختی و مصرف:</strong> نهادینه‌سازی اعتماد به توان و تولید داخلی از طریق تمرکز روشمند رسانه‌های جمعی.</li>
-          <li><strong>ترویج ادبیات روادارانه و صیانت از مراجع ملی:</strong> تفکیک رقابت سیاسی از دشمنی و حفظ لنگرگاه‌های اعتماد عمومی.</li>
+          <li><strong>۱. امیدزدایی و القای یأس:</strong> سیاه‌نمایی مطلق و پنهان کردن نقاط قوت و پیشرفت‌های کشور.</li>
+          <li><strong>۲. آدرس غلط دادن درباره منشأ مشکلات و راه‌حل‌ها:</strong> نسبت دادن مشکلات ناشی از تحریم و جنگ ترکیبی به ساختارها و تجویز نسخه تسلیم به جای تقویت توان داخلی.</li>
         </ul>`
       },
       {
-        id: 'l12', phase: 'فاز ۶: پدافند شناختی و راهبری', source: 'سنتز راهبردی استاد و استراتژیست',
-        title: '۱۲. نقشه راه استاد و استراتژیست: تدریس، مدل‌سازی و بازی جنگ شناختی',
-        body: `<p>تبدیل شدن به مرجع علمی و راهبردی در سطح بین‌المللی مستلزم تلفیق سه ساحت است: ۱) تسلط بر ادبیات جهانی (اسناد NATO STO، مدل HFM-ST-356 و عصب‌شناسی شناختی)، ۲) شناخت دقیق زیست‌بوم رسانه‌ای و فرهنگی ایران، و ۳) تمرین مستمر تحلیل زنده و طراحی سناریوهای <strong>بازی جنگ شناختی (Cognitive Wargaming)</strong>.</p>
-        <div class="callout gold"><strong>توصیه عملیاتی روزانه:</strong> از تب «ایجنت خودکار» برای کالبدشکافی روزانه یک خبر یا توییت داغ استفاده کنید و خروجی آن را در آرشیو شخصی ذخیره نمایید تا بانک مصادیق سخنرانی‌های شما همواره به‌روز بماند.</div>`
+        id: 'l11', phase: 'فاز ۵: میدان راهبردی ایران', source: 'درس‌گفتار دوم (۱۴۰۴–۱۴۰۵) + سند ورمسر',
+        title: '۱۱. مشروعیت‌زدایی نهادی، ترور زرد و سند دیوید ورمسر',
+        body: `<p>دیوید ورمسر (مشاور جان بولتون) پس از شهادت حاج قاسم سلیمانی صراحتاً اعتراف کرد هدف شناختی ترور، محروم‌سازی ایران از یک عنصر وحدت‌بخش و قول معتبر در روز مبادا بود. در کنار حذف فیزیکی، «ترور زرد» (تخریب آبرو) و سانسور شخصیت‌های معتبر ملی برای بی‌تکیه‌گاه کردن جامعه به کار می‌رود.</p>`
+      },
+      {
+        id: 'l12', phase: 'فاز ۵: میدان راهبردی ایران', source: 'گزارش INSS ۲۰۲۵ + درس‌گفتار دوم',
+        title: '۱۲. جنگ روایت‌ها، گزارش INSS و هم‌افزایی ترکیبی («تیر خلاص»)',
+        body: `<p>گزارش ژوئن ۲۰۲۵ اندیشکده <strong>INSS</strong> اسرائیل نشان داد هم‌زمان با جنگ ۱۲ روزه شبکه‌ای از پروفایل‌های جعلی برای پمپاژ <strong>مثلث ترس، ناامیدی و بی‌اعتمادی</strong> فعال شد تا مقدمه ضربه نظامی بعدی را بسازد. همچنین خطر بزرگ آن است که پیروزی در میدان نظامی، در «میدان روایت» باخته شود.</p>`
+      },
+      {
+        id: 'l13', phase: 'فاز ۶: پدافند و استراتژی', source: 'مجموعه منابع بومی و بین‌المللی',
+        title: '۱۳. تاکتیک‌های عملیاتی پدافند شناختی و خنثی‌سازی عملیات روانی',
+        body: `<p>پنج راهبرد کلیدی پدافند شناختی: ۱) ایجاد دوراهی <strong>«حماقت–دانایی»</strong> در برابر بازنشر شایعه، ۲) استفاده هوشمند از <strong>طنز رسانه‌ای</strong> برای کاهش غلظت جنگ روانی، ۳) تمرین <strong>بازنویسی ذهنی خبر با سوگیری مخالف</strong>، ۴) ترویج <strong>ادبیات روادارانه</strong> و ۵) صیانت از مراجع ملی.</p>`
+      },
+      {
+        id: 'l14', phase: 'فاز ۶: پدافند و استراتژی', source: 'سنتز راهبردی استاد و استراتژیست',
+        title: '۱۴. نقشه راه استراتژیست و مدرس: بازی جنگ شناختی (Wargaming)',
+        body: `<p>برای خروج از چرخه «جنگ – اختلاف داخلی»، اساتید و استراتژیست‌ها باید علاوه بر تدریس مبانی عصب‌شناختی و رسانه‌ای، سناریوهای <strong>بازی جنگ شناختی (Cognitive Wargaming)</strong> طراحی کرده و با رصد روزانه، گلوگاه‌های ادراکی جامعه را پیش از بحران واکسینه کنند.</p>`
       }
     ];
 
     const defaultCases = [
-      { title: 'استراتژی دروازه‌های آهنین (Iron Gate)', tag: 'ایران ۱۴۰۴–۱۴۰۵', desc: 'توییت‌های مکرر وزیر خزانه‌داری آمریکا درباره محاصره کامل ایران با هدف تحریک هجوم شهروندان به خرید (۳ تا ۴ برابر نیاز) و برهم زدن تعادل بازار از درون.' },
-      { title: 'گزارش ژوئن ۲۰۲۵ اندیشکده INSS اسرائیل', tag: 'ایران ۱۴۰۴–۱۴۰۵', desc: 'مستندسازی شبکه پروفایل‌های جعلی فعال در جنگ ۱۲ روزه برای پمپاژ مثلث ترس، ناامیدی و بی‌اعتمادی (که در جنگ ۱۲ روزه شکست خورد و پس از جنگ ۴۰ روزه بازطراحی شد).' },
-      { title: 'مقاله دیوید ورمسر درباره ترور شهید سلیمانی', tag: 'مشروعیت‌زدایی نهادی', desc: 'اعتراف مشاور جان بولتون به اینکه هدف اصلی ترور، محروم کردن جامعه ایران از یک مرجع وحدت‌بخش در روز مبادا و مقاطع بحرانی آینده بود.' },
-      { title: 'برنامه «نوبت شما» در بی‌بی‌سی فارسی', tag: 'عملیات روانی رسانه', desc: 'کاربرد شگرد «مخاطب‌خواهی» و «سفیدسازی بی‌طرفی» از طریق مهندسی تماس‌ها با نسبت تقریبی ۸۰٪ مخالف و ۲۰٪ موافق سیاست‌های ایران.' },
+      { title: 'استراتژی دروازه‌های آهنین (Iron Gate)', tag: 'ایران ۱۴۰۴–۱۴۰۵', desc: 'توییت‌های مکرر وزیر خزانه‌داری آمریکا درباره محاصره کامل ایران برای تحریک هجوم به خرید (۳ تا ۴ برابر نیاز) و برهم زدن تعادل بازار از درون.' },
+      { title: 'گزارش ژوئن ۲۰۲۵ اندیشکده INSS اسرائیل', tag: 'ایران ۱۴۰۴–۱۴۰۵', desc: 'شبکه پروفایل‌های جعلی فعال در جنگ ۱۲ روزه برای پمپاژ مثلث ترس، ناامیدی و بی‌اعتمادی (که در جنگ ۱۲ روزه شکست خورد و پس از جنگ ۴۰ روزه بازطراحی شد).' },
+      { title: 'مقاله دیوید ورمسر درباره ترور شهید سلیمانی', tag: 'مشروعیت‌زدایی نهادی', desc: 'اعتراف مشاور بولتون به هدف محروم‌سازی ایران از یک مرجع وحدت‌بخش در روز مبادا و مقاطع بحرانی آینده.' },
+      { title: 'جریان تحریف و جنگ اقتصادی در ایران', tag: 'مبانی بومی', desc: 'تلاش سازمان‌یافته برای القای بن‌بست، امیدزدایی و آدرس غلط دادن درباره منشأ مشکلات اقتصادی (نادیده گرفتن تحریم و تمرکز صرف بر ناکارآمدی).' },
+      { title: 'برنامه «نوبت شما» در بی‌بی‌سی فارسی', tag: 'عملیات روانی رسانه', desc: 'کاربرد شگرد مخاطب‌خواهی و سفیدسازی بی‌طرفی از طریق مهندسی تماس‌ها با نسبت تقریبی ۸۰٪ مخالف و ۲۰٪ موافق.' },
       { title: 'عملیات ۵۰ رسانه در تلگرام روسیه (۲۰۲۴)', tag: 'جنگ روایت‌ها', desc: 'نفوذ در پیام‌رسان مرجع روسیه برای ترویج روایت شکست که بسیج و سربازگیری روس‌ها را تا پیش از بازپس‌گیری کنترل روایت مختل کرد.' },
-      { title: 'قطبی‌شدگی ۴۰–۵۰ درصدی در رژیم اسرائیل', tag: 'قطبی‌شدگی عاطفی', desc: 'برآورد ائتلاف تغییر (جریان آیزنکوت) مبنی بر اینکه رادیکالیزه‌شدن جامعه اسرائیل توسط نتانیاهو، امکان تصمیم‌گیری ملی درباره جنگ و صلح را مختل کرده است.' },
-      { title: 'شکاف خانوادگی در جنگ اوکراین', tag: 'مشروعیت‌زدایی نهادی', desc: 'فقدان مرجع اطلاعاتی معتبر و بی‌اعتمادی به زلنسکی باعث شد اعضای یک خانواده تصمیمات متناقض بگیرند (نیمی ماندند و نیمی به لهستان رفتند).' },
-      { title: 'قاب «پینوکیو» علیه ال گور (۲۰۰۰)', tag: 'عملیات روانی رسانه', desc: 'تبدیل جمله ال گور درباره حمایت مالی از اینترنت به ادعای «اختراع اینترنت» توسط رسانه‌ها و تثبیت آن از طریق سوگیری تأییدی (جمیسون و والدمن ۲۰۰۳).' },
-      { title: 'گزارشگری گردشی در ویکی‌پدیا', tag: 'شایعه و سواد خبری', desc: 'درج اطلاعات تأییدنشده توسط کاربر در ویکی‌پدیا، استفاده خبرنگار از آن در مقاله، و سپس ارجاع مجدد ویکی‌پدیا به همان مقاله به عنوان منبع معتبر!' },
-      { title: 'تقدم و تأخر تدوین درگیری پلیس و معترضان', tag: 'عملیات روانی رسانه', desc: 'نمایش برخورد پلیس پیش از پرتاب اشیا توسط آشوبگران، ادراک مخاطب را کاملاً علیه پلیس مهندسی می‌کند و برعکس.' },
-      { title: 'بذرپاشی ذهنی تحریم و هسته‌ای (۱۳۹۰–۱۳۹۲)', tag: 'ایران', desc: 'پیوند دادن هدفمند تحریم و مشکلات معیشتی به توان هسته‌ای هم‌زمان با القای ترس از حمله نظامی برای جهت‌دهی به افکار عمومی.' },
-      { title: 'تکثیر اقلیت پرصدا و انفعال اکثریت', tag: 'قطبی‌شدگی عاطفی', desc: 'ساخت جریان هماهنگ در شبکه‌های اجتماعی توسط گروه کوچک اما پرصدا که خود را اکثریت فرض کرده و اکثریت واقعی را به مارپیچ سکوت می‌کشاند.' }
+      { title: 'قطبی‌شدگی ۴۰–۵۰ درصدی در رژیم اسرائیل', tag: 'قطبی‌شدگی عاطفی', desc: 'برآورد ائتلاف تغییر (جریان آیزنکوت) مبنی بر اینکه رادیکالیزه‌شدن جامعه اسرائیل توسط نتانیاهو، امکان تصمیم‌گیری ملی را مختل کرده است.' },
+      { title: 'گزارشگری گردشی در ویکی‌پدیا', tag: 'شایعه و سواد خبری', desc: 'درج اطلاعات تأییدنشده در ویکی‌پدیا، نقل در رسانه و ارجاع مجدد ویکی‌پدیا به همان مقاله به عنوان منبع معتبر.' }
     ];
 
     const houseAreas = [
-      { id: 1, type: 'لایه عرضی ۱ (تقویت‌کننده)', name: 'آگاهی موقعیتی و معناسازی (Situational Awareness / Sensemaking)', desc: 'شناخت عواملی که درک موقعیت‌های مبهم و رویدادهای غیرخطی را تسهیل یا مسدود می‌کنند؛ معناسازی پیش‌نیاز مستقیم تصمیم‌گیری است.' },
-      { id: 2, type: 'لایه عرضی ۲ (تقویت‌کننده)', name: 'اثرات شناختی (Cognitive Effects)', desc: 'شناخت افعال دکترینال اثرگذاری (تحریف، حواس‌پرتی، تضعیف / Distort, Distract, Degrade) و ایجاد سرایت اجتماعی (Social Contagion).' },
-      { id: 3, type: 'لایه عرضی ۳ (تقویت‌کننده)', name: 'شیوه عملیات دشمن (Modus Operandi)', desc: 'تحلیل ترفندها و هم‌زمان‌سازی فعالیت‌های حریف برای آماده‌سازی روانی (Psychological Priming) و یافتن نقاط مداخله پدافندی.' },
-      { id: 4, type: 'لایه عرضی ۴ (تقویت‌کننده)', name: 'توانمندسازهای فناورانه (Technology Enablers)', desc: 'کلان‌داده، هوش مصنوعی، دیپ‌فیک، فناوری‌های ارتباطی، زیست‌فناوری و ادغام انسان–رایانه به عنوان ضریب‌افزاهای قدرت.' },
-      { id: 5, type: 'ستون دانشی ۱', name: 'علوم اعصاب شناختی (Cognitive Neuroscience)', desc: 'مکانیسم‌های فیزیولوژیک و عصبی استدلال، حافظه، معناسازی و تصمیم‌گیری در سطح فردی و اجتماعی.' },
-      { id: 6, type: 'ستون دانشی ۲', name: 'علوم شناختی و رفتاری (Cognitive & Behavioural Science)', desc: 'دانش روان‌شناسی درباره هیجان، اعتماد، تعامل اجتماعی، سوگیری‌ها و تغییر رفتار انسانی.' },
-      { id: 7, type: 'ستون دانشی ۳', name: 'علوم اجتماعی و فرهنگی (Social & Cultural Science)', desc: 'درک عوامل ساختاری، نهادی، فرهنگی، اقتصادی و سیاسی شکل‌دهنده به رفتار جمعی و تاب‌آوری ملت.' }
+      { id: 1, type: 'لایه عرضی ۱', name: 'آگاهی موقعیتی و معناسازی (Situational Awareness)', desc: 'شناخت عواملی که درک موقعیت‌های مبهم را تسهیل یا مسدود می‌کنند؛ معناسازی پیش‌نیاز تصمیم‌گیری است.' },
+      { id: 2, type: 'لایه عرضی ۲', name: 'اثرات شناختی (Cognitive Effects)', desc: 'افزال دکترینال اثرگذاری (Distort, Distract, Degrade) و سرایت اجتماعی.' },
+      { id: 3, type: 'لایه عرضی ۳', name: 'شیوه عملیات دشمن (Modus Operandi)', desc: 'تحلیل ترفندها و هم‌زمان‌سازی فعالیت‌های حریف برای یافتن نقاط مداخله پدافندی.' },
+      { id: 4, type: 'لایه عرضی ۴', name: 'توانمندسازهای فناورانه (Technology Enablers)', desc: 'هوش مصنوعی، کلان‌داده، دیپ‌فیک، زیست‌فناوری و ادغام انسان–رایانه.' },
+      { id: 5, type: 'ستون دانشی ۱', name: 'علوم اعصاب شناختی (Cognitive Neuroscience)', desc: 'مکانیسم‌های عصبی استدلال، حافظه و تصمیم‌گیری (سنجش با EEG و fMRI).' },
+      { id: 6, type: 'ستون دانشی ۲', name: 'علوم شناختی و رفتاری (Cognitive & Behavioural Science)', desc: 'دانش روان‌شناسی درباره هیجان، اعتماد، سوگیری‌ها و تغییر رفتار.' },
+      { id: 7, type: 'ستون دانشی ۳', name: 'علوم اجتماعی و فرهنگی (Social & Cultural Science)', desc: 'عوامل ساختاری، نهادی، تمدنی و مذهبی شکل‌دهنده به تاب‌آوری ملت.' }
     ];
 
     const flashcards = [
       { fa: 'جنگ شناختی', en: 'Cognitive Warfare', def: 'منازعه‌ای برای کنترل یا تغییر نحوه پردازش و واکنش رفتاری افراد به اطلاعات جهت کسب برتری شناختی.' },
+      { fa: 'جریان تحریف', en: 'Distortion Network / Campaign', def: 'جریان سازمان‌یافته و مستمر با دو کارویژه امیدزدایی (القای یأس) و آدرس غلط دادن درباره منشأ مشکلات.' },
       { fa: 'سلاح‌سازی از افکار عمومی', en: 'Weaponization of Public Opinion', def: 'تبدیل افکار عمومی جامعه هدف به سلاحی توسط عامل خارجی برای ضربه زدن به خود جامعه از درون.' },
+      { fa: 'شلنگ آتش‌نشانی دروغ', en: 'Firehose of Falsehood (RAND)', def: 'تولید پرسرعت، تکراری و بی‌وقفه روایت‌های متناقض بدون تعهد به حقیقت برای اشباع ادراک مخاطب.' },
       { fa: 'قطبی‌شدگی عاطفی', en: 'Affective Polarization', def: 'تلقی کردن گروه رقیب به عنوان دشمن و خائن و نفی کامل امکان همکاری ملی.' },
       { fa: 'بسته رویداد', en: 'Event Package', def: 'ذخیره‌سازی رویدادها در حافظه به صورت شبکه علی، زمانی و مکانی همراه با تعلق هویتی.' },
-      { fa: 'سوگیری تأییدی', en: 'Confirmation Bias', def: 'پذیرش بی‌شاهد اطلاعات همسو با باور قبلی و رد شواهد متقنِ مخالف.' },
-      { fa: 'سوگیری منفی‌نگری', en: 'Negativity Bias', def: 'وزن‌دهی و ماندگاری بیشتر اخبار منفی در ذهن نسبت به اخبار مثبت.' },
-      { fa: 'سوگیری فروپاشی‌انگاری', en: 'Declinism Bias', def: 'گرایش ذهنی به تصور رو به افول بودن مداوم اوضاع و فاجعه‌آمیز دیدن آینده.' },
-      { fa: 'پایش واقعیت', en: 'Reality Monitoring', def: 'فرایند قضاوت ذهن درباره اعتبار و منشأ خاطرات و اخبار (ام.کی. جانسون ۲۰۰۷).' },
-      { fa: 'اثر تقدم', en: 'Primacy Effect', def: 'تأثیر قاطع اولین خبر دریافتی به عنوان فیلتر قضاوت تمام اخبار بعدی.' },
+      { fa: 'پایش واقعیت', en: 'Reality Monitoring', def: 'فرایند قضاوت ذهن درباره اعتبار و منشأ خاطرات و اخبار (ام.کی. جانسون).' },
       { fa: 'گزارشگری گردشی', en: 'Circular Reporting', def: 'ارجاع چرخه‌ای یک خبر تأییدنشده میان ویکی‌پدیا و رسانه‌ها برای خلق اعتبار جعلی.' },
       { fa: 'فیلترینگ حبابی', en: 'Filter Bubble', def: 'محصورسازی کاربر توسط الگوریتم هوش مصنوعی در دایره علایق و ایدئولوژی خودش.' },
-      { fa: 'اتاق پژواک', en: 'Echo Chamber', def: 'محیط رسانه‌ای بسته که افراد تنها صدای همفکران خود را می‌شنوند و تقویت می‌کنند.' },
-      { fa: 'مارپیچ سکوت', en: 'Spiral of Silence', def: 'به انفعال کشاندن اکثریت جامعه در برابر یک اقلیت پرصدا و هماهنگ.' },
-      { fa: 'کاشتن نارضایتی', en: 'Sowing Discontent', def: 'تزریق سیستماتیک حس محرومیت و خشم برای کاهش آستانه تحریک اجتماعی.' },
       { fa: 'مشروعیت‌زدایی نهادی', en: 'Institutional Delegitimization', def: 'بی‌اعتبارسازی نهادهای مرجع برای حذف لنگرگاه ذهنی جامعه در بحران.' },
       { fa: 'ترور زرد', en: 'Character Assassination', def: 'تخریب آبرو و اعتبار شخصیت‌های وحدت‌بخش و مراجع اجتماعی بدون حذف فیزیکی.' },
-      { fa: 'رهبران اجتماعی کمتر شناخته‌شده', en: 'Lesser-Known Social Leaders', def: 'شبکه ادمین‌ها (کانکتورها)، کارشناسان نوخاسته و فروشندگان/اینفلوئنسرها.' },
-      { fa: 'برتری شناختی', en: 'Cognitive Superiority', def: 'توانایی درک، پیش‌بینی و تصمیم‌گیری برتر نسبت به حریف در دکترین ۲۰۲۱–۲۰۲۵ ناتو.' },
-      { fa: 'عملیات چندحوزه‌ای', en: 'Multi-Domain Operations (MDO)', def: 'هم‌زمان‌سازی عملیات نظامی و غیرنظامی در زمین، دریا، هوا، فضا، سایبر و بُعد شناختی.' },
-      { fa: 'جستجوی معکوس تصویر', en: 'Reverse Image Search', def: 'ابزار کلیدی سواد خبری برای کشف منبع اصلی، تاریخ و دستکاری تصاویر شایعه‌ساز.' }
+      { fa: 'برتری شناختی', en: 'Cognitive Superiority', def: 'توانایی درک، پیش‌بینی و تصمیم‌گیری برتر نسبت به حریف در دکترین ناتو.' }
     ];
 
     const quizData = [
-      { q: 'طبق گزارش دانشمند ارشد ناتو (۲۰۲۵)، کدام گزینه جزو سه کارکرد کلان جنگ شناختی در STO نیست؟', opts: ['تضعیف قابلیت‌های حریف', 'ارتقای شناخت انسانی و فناورانه', 'تاب‌آوری و بازیابی عملکرد', 'اشغال سرزمینی کلاسیک'], ans: 3, exp: 'سه کارکرد کلان ناتو: Degrade adversaries، Improve cognition و Resilience.' },
+      { q: 'دو کارویژه اصلی «جریان تحریف» چیست؟', opts: ['افزایش نرخ ارز و سانسور', 'امیدزدایی (القای یأس) و آدرس غلط دادن درباره منشأ مشکلات', 'تولید فیلم و سریال', 'فیلترینگ اینترنت'], ans: 1, exp: 'جریان تحریف با امیدزدایی و آدرس غلط دادن، ذهن جامعه را از علت واقعی مشکلات منحرف می‌کند.' },
+      { q: 'مزیت دستگاه EEG نسبت به fMRI در پژوهش‌های شناختی چیست؟', opts: ['مکان‌یابی دقیق نورون‌ها', 'ثبت فوق‌سریع امواج مغزی (تا ۱۰ هزار بار در ثانیه)', 'ارزان بودن بیمارستان', 'نداشتن الکترود'], ans: 1, exp: 'EEG سرعت ثبت بسیار بالایی دارد اما مکان‌یابی دقیق آن از fMRI کمتر است.' },
+      { q: 'نظریه «شلنگ آتش‌نشانی دروغ» (Firehose of Falsehood) متعلق به کدام اندیشکده است؟', opts: ['چتم هاوس', 'اندیشکده RAND', 'بروکینگز', 'INSS'], ans: 1, exp: 'اندیشکده RAND این مدل را برای تبیین تولید پرسرعت و تکراری روایت‌های متعارض تدوین کرد.' },
+      { q: 'طبق گزارش دانشمند ارشد ناتو (۲۰۲۵)، هدف نهایی عملیات در MDO چیست؟', opts: ['اشغال سرزمینی', 'کسب برتری شناختی (Cognitive Superiority)', 'جنگ دریایی', 'کاهش بودجه'], ans: 1, exp: 'برتری شناختی از طریق تضعیف حریف، ارتقای شناخت خودی و تاب‌آوری حاصل می‌شود.' },
       { q: 'مرز بنیادین جنگ شناختی با جنگ اطلاعاتی چیست؟', opts: ['حجم بیشتر داده', 'تغییر واکنش رفتاری و تصمیم‌گیری مخاطب', 'استفاده از تلویزیون', 'فیلترینگ'], ans: 1, exp: 'تا زمانی که رفتار مخاطب تغییر نکند، عملیات در سطح جنگ اطلاعاتی باقی می‌ماند.' },
-      { q: 'در برنامه «نوبت شما» (بی‌بی‌سی فارسی) چه شگردی برای القای بی‌طرفی به کار می‌رود؟', opts: ['پخش یک‌طرفه اخبار', 'چیدمان مهندسی‌شده حدود ۸۰٪ مخالف و ۲۰٪ موافق', 'حذف مجری', 'پخش بدون صدا'], ans: 1, exp: 'استفاده از شگرد مخاطب‌خواهی و حضور کنترل‌شده ۲۰٪ موافق برای سفیدسازی.' },
-      { q: '«گزارشگری گردشی» (Circular Reporting) چگونه اعتبار جعلی می‌سازد؟', opts: ['با نظرسنجی میدانی', 'درج ادعا در ویکی‌پدیا، نقل در رسانه و ارجاع مجدد ویکی‌پدیا به همان رسانه', 'با چاپ کتاب', 'با مصاحبه زنده'], ans: 1, exp: 'منبع اولیه تأییدنشده در یک چرخه بسته به خودش ارجاع داده می‌شود.' },
-      { q: 'طبق پژوهش‌های ۲۰۲۶، مغز انسان رویدادها را چگونه ذخیره می‌کند؟', opts: ['گزاره منفرد', 'بسته رویداد (Event Package) با پیوند علی و تعلق هویتی', 'صرفاً عدد و آمار', 'تصویر خام'], ans: 1, exp: 'فراخوانی یکپارچه بسته رویداد عامل اصلی سرسختی باورهای قطبی‌شده است.' },
-      { q: 'گزارش ژوئن ۲۰۲۵ اندیشکده INSS بر پمپاژ کدام مثلث علیه ایران تأکید داشت؟', opts: ['خشم، شادی، غرور', 'ترس، ناامیدی و بی‌اعتمادی', 'سکوت، انزوا، فقر', 'تحریم، سایبر، موشک'], ans: 1, exp: 'پمپاژ ترس، ناامیدی و بی‌اعتمادی توسط پروفایل‌های جعلی هم‌زمان با جنگ ۱۲ روزه.' },
-      { q: 'دیوید ورمسر هدف اصلی شناختی ترور شهید سلیمانی را چه دانست؟', opts: ['کاهش بودجه نظامی', 'محروم‌سازی ایران از مرجع وحدت‌بخش در روز مبادا', 'تغییر قیمت نفت', 'جنگ سایبری'], ans: 1, exp: 'حذف تکیه‌گاه فراجناحی و نماینده نهاد مقاومت برای روزهای بحرانی آینده.' },
-      { q: 'کدام سوگیری باعث می‌شود حتی با کاهش آمار واقعی جرم، جامعه حس ناامنی کند؟', opts: ['سوگیری بازماندگی', 'سوگیری منفی‌نگری (Negativity Bias)', 'اثر هاله‌ای', 'سوگیری خوش‌بینی'], ans: 1, exp: 'ذهن انسان وزن و ماندگاری بیشتری به اطلاعات منفی می‌دهد.' },
-      { q: 'در مدل خانه ناتو (HFM-ST-356)، سه ستون دانشی پایه کدامند؟', opts: ['اقتصاد، حقوق، تاریخ', 'علوم اعصاب شناختی، علوم شناختی-رفتاری، علوم اجتماعی-فرهنگی', 'فیزیک، شیمی، ریاضی', 'سایبر، فضا، دریا'], ans: 1, exp: 'این سه ستون توسط ۴ لایه عرضی تقویت می‌شوند و بر چارچوب اخلاقی-حقوقی بنا شده‌اند.' },
-      { q: 'مهم‌ترین ابزار کشف شایعات تصویری در شبکه‌های اجتماعی چیست؟', opts: ['پرسش از دوستان', 'جستجوی معکوس تصویر (Reverse Image Search)', 'تعداد لایک‌ها', 'کیفیت عکس'], ans: 1, exp: 'جستجوی معکوس، منبع اولیه، زمان انتشار و نسخه دستکاری‌نشده تصویر را آشکار می‌کند.' },
-      { q: 'در کتاب «رسانه‌های خبری در ناآرامی‌ها»، دوراهی «حماقت–دانایی» چه کاربردی دارد؟', opts: ['تخریب مدارس', 'خنثی‌سازی شایعه از طریق گره زدن رد خبر جعلی به هوشمندی مخاطب', 'افزایش بازدید', 'قطبی‌سازی'], ans: 1, exp: 'وقتی باور خبر جعلی نشانه ساده‌لوحی تلقی شود، مخاطب در برابر اقناع دشمن مقاوم می‌شود.' },
-      { q: 'کدام عبارت دقیقاً به «سردرگمی منبع» (گاربی و یگیام ۲۰۰۷) اشاره دارد؟', opts: ['قطع اینترنت', 'فراموش کردن اینکه اطلاعات از خبر معتبر بوده یا تبلیغات شبه‌خبری', 'نبودن خبرنگار', 'ترجمه غلط'], ans: 1, exp: 'پس از حدود یک هفته، مخاطب تبلیغات شبه‌خبری را به اشتباه با اعتبار خبر رسمی به خاطر می‌آورد.' }
+      { q: 'گزارش ژوئن ۲۰۲۵ اندیشکده INSS بر پمپاژ کدام مثلث علیه ایران تأکید داشت؟', opts: ['خشم، شادی، غرور', 'ترس، ناامیدی و بی‌اعتمادی', 'سکوت، انزوا، فقر', 'تحریم، سایبر، موشک'], ans: 1, exp: 'پمپاژ ترس، ناامیدی و بی‌اعتمادی توسط پروفایل‌های جعلی هم‌زمان با جنگ ۱۲ روزه.' }
     ];
 
-    let doneLessons = JSON.parse(localStorage.getItem('cw2_done') || '[]');
-    let notes = JSON.parse(localStorage.getItem('cw2_notes') || '{}');
-    let cases = JSON.parse(localStorage.getItem('cw2_cases') || 'null') || defaultCases;
+    let doneLessons = JSON.parse(localStorage.getItem('cw3_done') || '[]');
+    let notes = JSON.parse(localStorage.getItem('cw3_notes') || '{}');
+    let cases = JSON.parse(localStorage.getItem('cw3_cases') || 'null') || defaultCases;
     let currentLessonId = null, currentPhase = 'همه', currentCaseTag = 'همه';
     let fcIdx = 0, fcFlipped = false, qIdx = 0, qScore = 0, lastAnalysisText = '';
 
@@ -537,7 +545,7 @@
       document.getElementById('progressBar').style.width = pct + '%';
       document.getElementById('statLessons').textContent = `${doneLessons.length} از ${lessons.length} درسنامه تکمیل شده`;
       document.getElementById('statCases').textContent = cases.length;
-      const best = localStorage.getItem('cw2_best_score');
+      const best = localStorage.getItem('cw3_best_score');
       if (best) document.getElementById('statScore').textContent = best;
     }
 
@@ -577,14 +585,14 @@
       if (!currentLessonId) return;
       if (doneLessons.includes(currentLessonId)) doneLessons = doneLessons.filter(x => x !== currentLessonId);
       else doneLessons.push(currentLessonId);
-      localStorage.setItem('cw2_done', JSON.stringify(doneLessons));
+      localStorage.setItem('cw3_done', JSON.stringify(doneLessons));
       renderLessons(); openLesson(currentLessonId); updateStats();
     }
 
     function saveNote() {
       if (!currentLessonId) return;
       notes[currentLessonId] = document.getElementById('lvNote').value;
-      localStorage.setItem('cw2_notes', JSON.stringify(notes));
+      localStorage.setItem('cw3_notes', JSON.stringify(notes));
       document.getElementById('noteSavedMsg').textContent = 'یادداشت ذخیره شد ✔';
     }
 
@@ -612,7 +620,7 @@
       const desc = customDesc || document.getElementById('cDesc').value.trim();
       if (!title || !desc) return alert('لطفاً عنوان و شرح را وارد کنید.');
       cases.unshift({ title, tag, desc });
-      localStorage.setItem('cw2_cases', JSON.stringify(cases));
+      localStorage.setItem('cw3_cases', JSON.stringify(cases));
       if (!customTitle) {
         document.getElementById('cTitle').value = '';
         document.getElementById('cTag').value = '';
@@ -640,8 +648,8 @@
 
     function setTeamView(mode) {
       const d = document.getElementById('teamDesc');
-      if (mode === 'blue') d.innerHTML = '<strong>دیدگاه تیم آبی (از پایین به بالا / پدافندی):</strong> تقویت سه ستون علوم اعصاب، رفتاری و اجتماعی-فرهنگی برای بالا بردن تاب‌آوری و خنثی‌سازی اثرات شناختی دشمن.';
-      else d.innerHTML = '<strong>دیدگاه تیم قرمز (از بالا به پایین / آفندی):</strong> دشمن با بهره‌گیری از توانمندسازهای فناورانه (AI، کلان‌داده) و شیوه‌های عملیات، معناسازی و چرخه OODA جامعه هدف را مختل می‌کند.';
+      if (mode === 'blue') d.innerHTML = '<strong>دیدگاه تیم آبی (پدافند):</strong> تقویت سه ستون علوم اعصاب، رفتاری و اجتماعی-فرهنگی برای بالا بردن تاب‌آوری.';
+      else d.innerHTML = '<strong>دیدگاه تیم قرمز (آفند):</strong> بهره‌گیری از توانمندسازهای فناورانه (AI، کلان‌داده) برای اختلال در معناسازی و چرخه OODA.';
     }
 
     function renderCard() {
@@ -660,9 +668,9 @@
       const box = document.getElementById('quizBox');
       if (qIdx >= quizData.length) {
         const res = `${qScore} از ${quizData.length}`;
-        localStorage.setItem('cw2_best_score', res);
+        localStorage.setItem('cw3_best_score', res);
         updateStats();
-        box.innerHTML = `<div class="callout gold">آزمون ۱۲ سؤالی به پایان رسید! نمره شما: <strong>${res}</strong></div>
+        box.innerHTML = `<div class="callout gold">آزمون به پایان رسید! نمره شما: <strong>${res}</strong></div>
           <button class="btn" onclick="qIdx=0;qScore=0;renderQuiz()">آزمون مجدد</button>`;
         return;
       }
@@ -682,33 +690,33 @@
     }
 
     function saveApiConfig() {
-      localStorage.setItem('cw2_api_base', document.getElementById('apiBase').value.trim());
-      localStorage.setItem('cw2_api_key', document.getElementById('apiKey').value.trim());
-      localStorage.setItem('cw2_api_model', document.getElementById('apiModel').value.trim() || 'gpt-4o-mini');
-      document.getElementById('apiMsg').textContent = 'تنظیمات ایجنت با موفقیت ذخیره شد ✔';
+      localStorage.setItem('cw3_api_base', document.getElementById('apiBase').value.trim());
+      localStorage.setItem('cw3_api_key', document.getElementById('apiKey').value.trim());
+      localStorage.setItem('cw3_api_model', document.getElementById('apiModel').value.trim() || 'openai/gpt-4o-mini');
+      document.getElementById('apiMsg').textContent = 'تنظیمات اتصال ذخیره شد ✔';
     }
 
     async function runAgent(mode) {
-      const base = localStorage.getItem('cw2_api_base');
-      const key = localStorage.getItem('cw2_api_key');
-      const model = localStorage.getItem('cw2_api_model') || 'gpt-4o-mini';
+      const base = localStorage.getItem('cw3_api_base');
+      const key = localStorage.getItem('cw3_api_key');
+      const model = localStorage.getItem('cw3_api_model') || 'openai/gpt-4o-mini';
       const isAnalyze = mode === 'analyze';
       const out = document.getElementById(isAnalyze ? 'labOutput' : 'agentOutput');
       const input = isAnalyze ? document.getElementById('labInput').value.trim() : document.getElementById('debateTopic').value.trim();
 
       if (isAnalyze && !input) return alert('متن خبر یا توییت را وارد کنید.');
       if (!base || !key) {
-        out.textContent = 'برای اجرای زنده ایجنت هوشمند، لطفاً کلید API سرویس داخلی (مانند AvalAI) را در کادر بالا وارد کنید.\n\nچک‌لیست آفلاین کالبدشکافی:\n۱. آیا منبع خبر پنهان است («یک منبع آگاه»)؟\n۲. آیا از بار معنایی منفی یا تدوین گزینشی استفاده شده؟\n۳. کدام ضلع مثلث ترس–ناامیدی–بی‌اعتمادی هدف قرار گرفته؟\n۴. چگونه با دوراهی «حماقت–دانایی» یا بازنویسی مخالف می‌توان آن را خنثی کرد؟';
+        out.textContent = 'برای اجرای زنده تحلیلگر دستی، توکن گیت‌هاب خود را در کادر بالا وارد کنید. (توجه: ایجنت خودکار روزانه در گیت‌هاب بدون نیاز به وارد کردن کلید در اینجا هر صبح کار می‌کند.)';
         return;
       }
 
       const sysPrompts = {
-        analyze: 'تو استاد ارشد جنگ شناختی هستی. متن ورودی را در ۵ لایه دقیق (۱.هدف تاکتیکی ۲.مکانیسم و سوگیری شناختی ۳.شگرد رسانه‌ای و مثلث هیجانی ۴.پیوند با اسناد ناتو ۲۰۲۵ و مدل HFM-ST-356 ۵.پاسخ پدافندی و اقناعی برای مخاطب ایرانی) تحلیل کن.',
-        daily: 'تو ایجنت روزانه آکادمی جنگ شناختی هستی. یک بسته آموزشی روزانه کوتاه و کاربردی شامل: ۱) یک الگوی داغ جنگ شناختی در شبکه‌های اجتماعی، ۲) تحلیل عصب‌شناختی و رسانه‌ای آن، ۳) یک مصداق عینی، و ۴) یک پرسش تمرینی برای ارائه دانشگاهی تولید کن.',
-        debate: 'تو دانشجوی دکتری کنجکاو و منتقد هستی. درباره موضوع کاربر یک سؤال سخت و چالشی در حوزه جنگ شناختی بپرس و سپس راهنمای پاسخ حرفه‌ای و مستند استاد به آن سؤال را ارائه بده.'
+        analyze: 'تو استاد ارشد جنگ شناختی هستی. متن ورودی را در ۵ لایه دقیق (۱.هدف تاکتیکی ۲.مکانیسم و سوگیری شناختی ۳.شگرد رسانه‌ای و جریان تحریف ۴.پیوند با ادبیات بین‌المللی ناتو/RAND ۵.پاسخ پدافندی) به فارسی تحلیل کن.',
+        daily: 'تو ایجنت روزانه آکادمی جنگ شناختی هستی. یک بسته آموزشی روزانه شامل الگوی داغ شناختی، تحلیل عصب‌شناختی و یک مصداق عینی تولید کن.',
+        debate: 'تو دانشجوی دکتری منتقد هستی. یک سؤال چالشی درباره موضوع کاربر بپرس و راهنمای پاسخ مستند استاد را ارائه بده.'
       };
 
-      out.textContent = 'ایجنت در حال پردازش و تحلیل...';
+      out.textContent = 'در حال پردازش...';
       try {
         const res = await fetch(base.replace(/\/$/, '') + '/chat/completions', {
           method: 'POST',
@@ -717,7 +725,7 @@
             model,
             messages: [
               { role: 'system', content: sysPrompts[mode] },
-              { role: 'user', content: input || 'موضوع روز: جنگ روایت‌ها و قطبی‌سازی در بحران‌های ترکیبی' }
+              { role: 'user', content: input || 'جنگ روایت‌ها و جریان تحریف' }
             ]
           })
         });
@@ -726,7 +734,7 @@
         out.textContent = txt;
         if (isAnalyze) lastAnalysisText = txt;
       } catch (e) {
-        out.textContent = 'خطا در اتصال به API: ' + e.message;
+        out.textContent = 'خطا در اتصال: ' + e.message;
       }
     }
 
@@ -734,7 +742,7 @@
       const raw = document.getElementById('labInput').value.trim();
       if (!lastAnalysisText) return alert('ابتدا یک تحلیل اجرا کنید.');
       addCase(raw.slice(0, 55) + '...', 'تحلیل ایجنت', lastAnalysisText.slice(0, 260) + '...');
-      alert('خروجی تحلیل با موفقیت به آرشیو مصادیق اضافه شد ✔');
+      alert('به آرشیو اضافه شد ✔');
     }
 
     async function loadDailyFeed(manual) {
@@ -744,23 +752,21 @@
         const feed = await res.json();
         const box = document.getElementById('dailyFeedBox');
         box.innerHTML = `<div class="callout gold">
-          <div style="font-size:11.5px; color:var(--gold); margin-bottom:6px;">آخرین بروزرسانی خودکار ایجنت: ${feed.updated_at}</div>
+          <div style="font-size:11.5px; color:var(--gold); margin-bottom:6px;">آخرین بروزرسانی خودکار ایجنت: ${feed.updated_at} ${feed.sources_scanned ? '| تعداد تیترهای رصدشده: ' + feed.sources_scanned : ''}</div>
           <strong>${feed.headline}</strong><br/><p style="margin-top:6px;">${feed.summary}</p>
-          ${feed.items ? '<ul style="margin:8px 18px 0 0;">' + feed.items.map(i => `<li><strong>${i.title}:</strong> ${i.analysis}</li>`).join('') + '</ul>' : ''}
+          ${feed.items ? '<ul style="margin:8px 18px 0 0;">' + feed.items.map(i => `<li>${i.source_type ? '<span class="tag">' + i.source_type + '</span> ' : ''}<strong>${i.title}:</strong> ${i.analysis} ${i.mechanism ? '<em>(مکانیسم: ' + i.mechanism + ')</em>' : ''}</li>`).join('') + '</ul>' : ''}
+          ${feed.daily_lesson_tip ? '<div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(245,158,11,0.3); font-size:12.5px;"><strong>نکته دانشگاهی روز:</strong> ' + feed.daily_lesson_tip + '</div>' : ''}
         </div>`;
       } catch (e) {
-        if (manual) alert('فایل daily_feed.json فقط در نسخه مستقر روی سرور (لیارا/گیت‌هاب) همراه با اجرای اسکریپت ایجنت بروزرسانی می‌شود.');
+        if (manual) alert('فایل daily_feed.json پس از اولین اجرای ایجنت در تب Actions گیت‌هاب نمایش داده می‌شود.');
       }
     }
 
-    // Init
-    document.getElementById('apiBase').value = localStorage.getItem('cw2_api_base') || '';
-    document.getElementById('apiKey').value = localStorage.getItem('cw2_api_key') || '';
-    document.getElementById('apiModel').value = localStorage.getItem('cw2_api_model') || 'gpt-4o-mini';
+    document.getElementById('apiBase').value = localStorage.getItem('cw3_api_base') || 'https://models.github.ai/inference';
+    document.getElementById('apiKey').value = localStorage.getItem('cw3_api_key') || '';
+    document.getElementById('apiModel').value = localStorage.getItem('cw3_api_model') || 'openai/gpt-4o-mini';
     renderPhaseFilters(); renderLessons(); renderCaseFilters(); renderCases();
     renderHouse(); renderCard(); renderQuiz(); updateStats(); loadDailyFeed(false);
-  </script>
-  <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
     }
