@@ -5,10 +5,10 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime
 
-# ایجنت جامع رصد جهانی، ترجمه خودکار و تحلیل راهبردی عمیق جنگ شناختی (نسخه ۶.۰)
-API_BASE = os.environ.get("AI_API_BASE", "https://models.github.ai/inference")
+# ایجنت جامع رصد جهانی، ترجمه خودکار و تحلیل راهبردی عمیق جنگ شناختی (نسخه ۶.۱)
+API_BASE = os.environ.get("AI_API_BASE", "https://generativelanguage.googleapis.com/v1beta/openai")
 API_KEY = os.environ.get("AI_API_KEY", "")
-MODEL = os.environ.get("AI_MODEL", "openai/gpt-4o-mini")
+MODEL = os.environ.get("AI_MODEL", "gemini-2.5-flash")
 
 RSS_FEEDS = [
     # ۱. خبرگزاری‌های مادر و غول‌های خبری بین‌المللی
@@ -59,6 +59,7 @@ RSS_FEEDS = [
     ("اینستاگرام و تلگرام", "https://news.google.com/rss/search?q=(site:instagram.com+OR+site:t.me)+(%D8%A7%DB%8C%D8%B1%D8%A7%D9%86+OR+%D8%AC%D9%86%DA%AF+OR+%D8%B4%D8%A7%DB%8C%D8%B9%D9%87)&hl=fa&gl=IR&ceid=IR:fa")
 ]
 
+
 def translate_to_persian(text):
     """ترجمه خودکار و رایگان تیترهای انگلیسی به فارسی روان بدون نیاز به کلید"""
     if not any('a' <= c.lower() <= 'z' for c in text):
@@ -74,6 +75,7 @@ def translate_to_persian(text):
     except Exception:
         return text
 
+
 def fetch_headlines(limit_per_feed=2):
     collected = []
     active_sources = 0
@@ -81,7 +83,7 @@ def fetch_headlines(limit_per_feed=2):
         try:
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) CW-Global-Intel-Agent/6.0"}
+                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) CW-Global-Intel-Agent/6.1"}
             )
             with urllib.request.urlopen(req, timeout=8) as resp:
                 raw = resp.read()
@@ -101,11 +103,43 @@ def fetch_headlines(limit_per_feed=2):
             print(f"Skipped {source_name}: {e}")
     return collected, active_sources
 
+
+def select_diverse_headlines(headlines, limit=6):
+    """انتخاب متنوع از دسته‌های مختلف خبری به جای فقط ۶ مورد اول"""
+    buckets = {
+        "think_tank": [],
+        "defense": [],
+        "iran": [],
+        "social": [],
+        "global": []
+    }
+    for src, title in headlines:
+        if any(k in src for k in ["RAND", "CSIS", "آتلانتیک", "فارن", "INSS"]):
+            buckets["think_tank"].append((src, title))
+        elif any(k in src for k in ["ناتو", "دیفنس", "بریکینگ", "وار آن", "شناختی", "کاخ سفید"]):
+            buckets["defense"].append((src, title))
+        elif "ایران" in src:
+            buckets["iran"].append((src, title))
+        elif any(k in src for k in ["X", "Truth", "اینستاگرام"]):
+            buckets["social"].append((src, title))
+        else:
+            buckets["global"].append((src, title))
+
+    selected = []
+    order = ["think_tank", "defense", "iran", "social", "global"]
+    idx = 0
+    while len(selected) < limit and any(buckets.values()):
+        key = order[idx % len(order)]
+        if buckets[key]:
+            selected.append(buckets[key].pop(0))
+        idx += 1
+    return selected
+
+
 def deep_cognitive_fallback(headlines, active_sources, status_note=""):
     """تحلیل عمیق، دانشگاهی و کاملاً فارسی در صورت در دسترس نبودن مدل هوش مصنوعی"""
     items = []
-    # انتخاب متنوع از منابع مختلف
-    selected = headlines[:6]
+    selected = select_diverse_headlines(headlines, limit=6)
     for src, raw_title in selected:
         fa_title = translate_to_persian(raw_title)
         if any(k in src for k in ["RAND", "CSIS", "آتلانتیک", "فارن", "INSS"]):
@@ -145,6 +179,7 @@ def deep_cognitive_fallback(headlines, active_sources, status_note=""):
         })
 
     return {
+        "ai_status": f"FALLBACK: {status_note or 'AI_API_KEY is empty'}",
         "headline": "گزارش راهبردی رصد جهانی، اندیشکده‌ها و شبکه‌های اجتماعی (تحلیل ۵لایه فارسی)",
         "summary": (
             f"در پایش امروز، تعداد {len(headlines)} گزارش و خبر زنده از {active_sources} پایگاه معتبر بین‌المللی، اندیشکده‌ای، داخلی و شبکه‌های اجتماعی استخراج و به فارسی ترجمه شد. "
@@ -158,9 +193,10 @@ def deep_cognitive_fallback(headlines, active_sources, status_note=""):
         )
     }
 
+
 def analyze_with_ai(headlines, active_sources):
     if not API_KEY:
-        return deep_cognitive_fallback(headlines, active_sources)
+        return deep_cognitive_fallback(headlines, active_sources, "AI_API_KEY is empty")
 
     formatted_lines = [f"[{src}] {title}" for src, title in headlines[:45]]
     prompt = (
@@ -194,14 +230,17 @@ def analyze_with_ai(headlines, active_sources):
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {API_KEY}",
-            "User-Agent": "CW-Global-Intel-Agent/6.0"
+            "User-Agent": "CW-Global-Intel-Agent/6.1"
         }
     )
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-            parsed = json.loads(data["choices"][0]["message"]["content"])
-            # اطمینان از ترجمه شدن تمام عنوان‌ها در صورت باقی ماندن انگلیسی
+            raw_content = data["choices"][0]["message"]["content"].strip()
+            if raw_content.startswith("```"):
+                raw_content = raw_content.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
+            parsed = json.loads(raw_content)
+            parsed["ai_status"] = f"OK ({MODEL})"
             for item in parsed.get("items", []):
                 if item.get("title"):
                     translated = translate_to_persian(item["title"])
@@ -213,6 +252,7 @@ def analyze_with_ai(headlines, active_sources):
         print("AI API Error, using deep cognitive fallback:", e)
         return deep_cognitive_fallback(headlines, active_sources, str(e))
 
+
 def main():
     headlines, active_sources = fetch_headlines(limit_per_feed=2)
     print(f"Fetched {len(headlines)} headlines from {active_sources} active sources.")
@@ -221,7 +261,8 @@ def main():
     result["sources_scanned"] = f"{len(headlines)} خبر از {active_sources} پایگاه فعال"
     with open("daily_feed.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
-    print("daily_feed.json updated successfully (v6.0).")
+    print("daily_feed.json updated successfully (v6.1).")
+
 
 if __name__ == "__main__":
     main()
